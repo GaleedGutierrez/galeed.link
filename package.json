@@ -102,6 +102,7 @@
 		"ignore": [
 			"**/.agents/**",
 			"**/.claude/**",
+			"**/.github/skills/**",
 			"**/.astro/**",
 			"**/node_modules/**",
 			"**/dist/**",

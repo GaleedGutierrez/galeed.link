@@ -1,3 +1,5 @@
 .agents/**
 .claude/**
+.github/agents/**
+.github/skills/**
 .atl/**
