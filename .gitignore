@@ -38,6 +38,14 @@ playwright-report/
 # local Claude Code settings
 .claude/settings.local.json
 
+# local Impeccable state (hook consent, detector cache). Impeccable lists them
+# in .git/info/exclude, which Prettier and the other linters don't read.
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+
+# personal VS Code settings (the shared extensions and launch configs stay)
+.vscode/settings.json
+
 # macOS-specific files
 .DS_Store
 
