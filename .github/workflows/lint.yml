@@ -119,5 +119,6 @@ jobs:
           # .markdownlint-cli2.jsonc; Super Linter's copy reads its bundled
           # template, a looser config.
           VALIDATE_MARKDOWN: false
-          # Agent skills are third-party files, installed as-is.
-          FILTER_REGEX_EXCLUDE: (^|/)\.(agents|claude|codex)/|^\.github/(agents|hooks|skills)/
+          # Agent skills are third-party files, installed as-is. Super Linter
+          # matches absolute paths (/github/workspace/...): anchor on "/", not "^".
+          FILTER_REGEX_EXCLUDE: (^|/)\.(agents|claude|codex)/|(^|/)\.github/(agents|hooks|skills)/
