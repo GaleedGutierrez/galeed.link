@@ -916,7 +916,12 @@ All buttons: labels never wrap mid-word. Allow two-line labels only on mobile vi
 
 ### 7.12 Contacto section
 
-- A `@mixin body-lg` sentence in `--text-color-secondary`, then a button row `class="flex flex-wrap gap-3"`:
+- A `@mixin body-lg` sentence in `--text-color-secondary`.
+- The address in plain text (`@mixin body-lg`, `--text-color-primary`, `overflow-wrap: anywhere`), for webmail users with no mail app for the `mailto:` (owner's choice, 2026-11-30).
+  - Beside it a **Copiar** button (`a-link-action`, 16px `lucide:copy`; `src/scripts/copyButton.ts`, Clipboard API). It ships `hidden` and the script shows it only where `navigator.clipboard` exists, so without JS the text stays and the button never appears.
+  - After a click the label reads "Copiado" and the icon turns to `lucide:check` for 2s, in place, so the row never reflows (not color alone). A failure reads "No se pudo copiar". The visible label is `aria-hidden`; the name stays "Copiar email" (SC 2.5.3). An `sr-only` `role="status"` after the button, outside it, announces "Email copiado".
+  - The block sits inside the `<!--email_off-->` comments with the CTA, so Cloudflare doesn't obfuscate the address.
+- Then a button row `class="flex flex-wrap gap-3"`:
   - **Primary** "Escribime" (`mailto:`), with an `sr-only` "por email" after the label (SC 2.4.9);
   - **Secondary** "LinkedIn" or "Agendar llamada".
 - **No form by default.** A static mailto keeps the hub dependency-free. If a form is added later:

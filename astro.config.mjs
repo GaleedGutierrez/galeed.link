@@ -63,8 +63,11 @@ export default defineConfig({
 		optimize({
 			purgeCss: {
 				// Set at runtime: data-theme, -pref, -switching, -toggle
-				// (theme.ts) and the section nav's scrollspy.
-				safelist: { standard: [/^data-theme/, 'aria-current'] },
+				// (theme.ts), the section nav's scrollspy and data-copied
+				// (copyButton.ts).
+				safelist: {
+					standard: [/^data-theme/, 'aria-current', 'data-copied'],
+				},
 			},
 			subsetFonts: {
 				// JetBrains Mono only renders at --fw-medium (the `micro` mixin

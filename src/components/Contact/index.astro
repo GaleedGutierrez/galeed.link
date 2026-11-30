@@ -1,4 +1,6 @@
 ---
+import { Icon } from 'astro-icon/components';
+
 import { PROFILE, SOCIAL_LINKS } from '@/data/hub';
 
 import styles from './styles.module.css';
@@ -9,11 +11,59 @@ const linkedin = SOCIAL_LINKS.find((link) => link.label === 'LinkedIn');
 <p class={styles['contact__lead']}>
 	¿Tenés un proyecto en mente o una propuesta? Escribime y lo charlamos.
 </p>
+<!-- Cloudflare's email obfuscation hid the address from crawlers that don't
+ run JS. It is already public in /llms.txt, so hiding it here kept no spam
+ away. -->
+<!--email_off-->
+<!-- The address in plain text: "Escribime" opens a mail app, and webmail
+ users have none, so they copy it instead. -->
+<div class="flex flex-wrap items-center gap-x-3">
+	<span
+		class={styles['contact__email']}
+		id="contact-email"
+	>
+		{PROFILE.email}
+	</span>
+	<span class="flex items-center">
+		<button
+			class:list={['a-link-action', styles['contact__copy']]}
+			data-copy="contact-email"
+			hidden
+			type="button"
+		>
+			<Icon
+				aria-hidden="true"
+				class={styles['contact__copy-icon']}
+				data-icon="copy"
+				name="lucide:copy"
+				size={16}
+			/>
+			<Icon
+				aria-hidden="true"
+				class={styles['contact__copy-icon']}
+				data-icon="check"
+				name="lucide:check"
+				size={16}
+			/>
+			{/* The script swaps this text for the outcome ("Copiado") in
+			 place, so the row never reflows; the name stays "Copiar email". */}
+			<span
+				aria-hidden="true"
+				data-copy-label
+			>
+				Copiar
+			</span>
+			<span class="sr-only">Copiar email</span>
+		</button>
+		<!-- Outside the button: a button's children are presentational, so a
+		 live region inside it isn't reliably announced. -->
+		<span
+			class="sr-only"
+			role="status"
+		></span>
+	</span>
+</div>
 <div class="flex flex-wrap gap-3">
-	<!-- Cloudflare's email obfuscation hid this link from crawlers that don't
-	 run JS. The address is already public in /llms.txt, so hiding it here
-	 kept no spam away. -->
-	<!--email_off-->
 	<a
 		class="a-button a-button--primary a-button--wipe"
 		href={`mailto:${PROFILE.email}`}
@@ -23,7 +73,6 @@ const linkedin = SOCIAL_LINKS.find((link) => link.label === 'LinkedIn');
 		 the link goes (SC 2.4.9). */}
 		<span class="sr-only">por email</span>
 	</a>
-	<!--/email_off-->
 	{linkedin && (
 		<a
 			class="a-button a-button--secondary"
@@ -36,3 +85,9 @@ const linkedin = SOCIAL_LINKS.find((link) => link.label === 'LinkedIn');
 		</a>
 	)}
 </div>
+<!--/email_off-->
+<script>
+	import { initCopyButtons } from '@/scripts/copyButton';
+
+	initCopyButtons();
+</script>

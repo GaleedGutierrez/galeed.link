@@ -4,3 +4,32 @@
 
 	@mixin body-lg;
 }
+
+.contact__email {
+	overflow-wrap: anywhere;
+	color: var(--text-color-primary);
+
+	@mixin body-lg;
+}
+
+.contact__copy {
+	/* An author `display` (a-link-action) would beat the UA [hidden] rule */
+	&[hidden] {
+		display: none;
+	}
+}
+
+/* Copy icon at rest, check after a copy: not color alone (§10). */
+.contact__copy-icon {
+	&[data-icon="check"] {
+		display: none;
+	}
+
+	.contact__copy[data-copied] &[data-icon="copy"] {
+		display: none;
+	}
+
+	.contact__copy[data-copied] &[data-icon="check"] {
+		display: block;
+	}
+}
