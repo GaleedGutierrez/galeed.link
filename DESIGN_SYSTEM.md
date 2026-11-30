@@ -591,7 +591,7 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  ┌───────────────────────────────── viewport (bg: primary ≥640, secondary <640) ───────────────────────┐
  │                                    ↕ page block margin (0 / 32 / 48)                                │
  │        ┌──── .shell  max-width: 30rem (480px) · --border-radius-2 · border · shell shadow ──────┐   │
- │        │ SYSTEM BAR  [mono: AR · DISPONIBLE ●]                      [ ☼/☾ theme toggle ]      │   │
+ │        │ SYSTEM BAR  [mono: AR · ● DISPONIBLE ESCRIBIME]            [ ☼/☾ theme toggle ]      │   │
  │        │━━━━━━━━━━━━━━━━━━━━━━━━━━ 2px --border-color-accent rule (HL2 nav) ━━━━━━━━━━━━━━━━━━━━│   │
  │        │ ┌──────────────────────── portrait 1:1 (5:4 <640), grayscale, fade → surface ────────┐ │   │
  │        │ └────────────────────────────────────────────────────────────────────────────────────┘ │   │
@@ -744,7 +744,7 @@ Conventions (§9):
 
 ```text
 ┌───────────────────────────────────────────────────────────────┐
-│ AR · DISPONIBLE ●                                     [☼]     │  h 52px, px --spacing-gutter, py --spacing-2
+│ AR · ● DISPONIBLE ESCRIBIME                           [☼]     │  h 52px, px --spacing-gutter, py --spacing-2
 └━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┘  2px --border-color-accent (decorative)
 ```
 
@@ -752,7 +752,8 @@ Conventions (§9):
 - Left: `@mixin micro`, `color: var(--text-color-tertiary)`.
   - The location is `Jujuy, <abbr title="Argentina">AR</abbr>` (`PROFILE.location`): the country code stays short and the `<abbr>` gives its expansion (SC 3.1.4). The hero says "Jujuy, Argentina" in full.
   - The optional availability dot is `--text-color-success` plus text, never the dot alone.
-  - Long strings truncate with `min-inline-size: 0; text-overflow: ellipsis`, and the full text is also in the hero. Keep it short.
+  - Long strings truncate with `min-inline-size: 0; text-overflow: ellipsis`, and the full text is also in the hero. Keep it short. Only the location truncates (`system-bar__location`): the status and the link never shrink, so at 320px it reads "JUJUY… · ● DISPONIBLE ESCRIBIME".
+  - **Escribime** (owner's choice, 2026-11-30): with availability on, a micro link to `#contacto` follows the status, because Contacto is the page's last section. `--text-color-accent`, underlined (color is not the only signal), and a `::after` 44px hit area like the toggle's. It sits outside the `<p>`, whose overflow would clip that area.
 - **Theme toggle (one button, two states):** the decision was two states. A toggle that sits permanently in the site chrome is a quick comfort adjustment ("too bright right now"), not a long-term setting. Two states cover that without giving up the return to System. The behavior is in §2.1 rules 4–5 and §2.3.
 
   ```astro
