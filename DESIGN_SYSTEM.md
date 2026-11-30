@@ -886,15 +886,20 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
 - Chips (optional): a `flex flex-wrap gap-2` row of §7.7 chips under the
   description, status first (freelance: status + "Privado"; open source:
   status, language, `PR #n`). A chip label can open with an abbreviation (`ChipLabel`): `Chip` renders it as `<abbr title="Pull request">PR</abbr>` (SC 3.1.4).
+- Linked tiles end the title row with `lucide:arrow-up-right` (16px,
+  `--text-color-tertiary`, centered on the first line with
+  `calc((1lh - 16px) / 2)`). On hover the title turns `--text-color-accent`
+  and gets a 2px underline, and the arrow turns accent and moves `2px -2px`,
+  as in the Formación rows (§7.16): color is not the only signal (2026-11-30).
 - Private work (no `href`): the root is an `<article>` instead of an `<a>`, with
-  no new-tab text. The image zoom is scoped to `.tile-card:any-link`, so the
-  static tile never reacts to hover.
+  no arrow and no new-tab text. The image zoom and the title hover are scoped
+  to `.tile-card:any-link`, so the static tile never reacts to hover.
 - Each section's first tile is featured (`col-span-full`). With one project per
   section, freelance and open source show a single full-width tile.
 
 ### 7.10 Open source tile
 
-- The §7.9 tile. Title: `owner/repo` with `.tile-card__title--code`
+- The §7.9 tile. Title: `owner/repo` with `.tile-card__heading--code`
   (`font-family: var(--font-mono)`, `font-size: var(--f-body-sm)`,
   `font-weight: var(--fw-medium)`, `overflow-wrap: anywhere`).
 - Description: the pull request title, or the project description when there
