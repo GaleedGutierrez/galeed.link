@@ -20,7 +20,7 @@
 	}
 
 	&:active {
-		translate: 0 1px;
+		scale: 0.97;
 	}
 
 	/* An author `display` (the Uno `grid` class) would beat the UA [hidden] rule */
@@ -33,5 +33,11 @@
 	:root:not([data-theme="dark"]) & [data-when="dark"],
 	:root[data-theme="dark"] & [data-when="light"] {
 		display: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			color var(--duration-fast) var(--ease-standard),
+			scale var(--duration-instant) var(--ease-out);
 	}
 }
