@@ -45,3 +45,11 @@ playwright-report/
 .idea/
 
 .sonda/
+
+# Impeccable's copies for Copilot and Codex: local per machine, and their
+# bundled scripts fail the shared ESLint config. Claude Code and OpenCode read
+# the copies under .claude/ and .agents/.
+.codex/
+.github/agents/impeccable-*
+.github/hooks/impeccable.json
+.github/skills/impeccable/
