@@ -399,7 +399,12 @@ live in this repository.
 
 - **CSS/HTML/client JS:** run `modern-web-guidance` first, then follow
   `DESIGN_SYSTEM.md`.
-- **UI/UX decisions:** `ui-ux-pro-max`.
+- **UI/UX decisions:** `impeccable` (project skill): critique, audit, polish.
+  Not `ui-ux-pro-max` or `design-taste-frontend`: their defaults (photos,
+  section-per-screen landing pages, Tailwind) don't fit a link hub.
+- **Motion:** Emil Kowalski's user-level skills (`animate`, `review-animations`,
+  `improve-animations`, `choreograph`, `animation-performance`), not
+  `impeccable animate`. §8 of `DESIGN_SYSTEM.md` still sets the tokens.
 - **fullstack-dev-skills** (user-level plugin):
   - `typescript-pro`: `theme.ts`, types, build scripts
   - `javascript-pro`: client scripts
