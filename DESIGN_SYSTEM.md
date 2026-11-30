@@ -774,7 +774,7 @@ Conventions (§9):
   - **States:**
     - Hover: icon → `--text-color-primary`.
     - Focus-visible: the global focus ring (§9.4).
-    - Active: `translate: 0 1px`.
+    - Active: `scale: 0.97`.
     - The current theme is not a "selected" state. The whole page is the feedback.
   - Tooltip-free. The `sr-only` names carry the meaning. Don't add a static `title`: it would have to change with the state, which needs JS.
   - Returning to System doesn't need its own option. When the user flips back to the OS theme, the override is cleared (§2.1 rule 4). If the site ever gets a settings panel, _that_ is the place for an explicit three-option control (Sistema / Claro / Oscuro), with "Sistema (ahora: claro)".
@@ -797,7 +797,7 @@ Conventions (§9):
 - Module `.link`: `@mixin label` (uppercase 14px, so `LINKEDIN` fits ~85px tiles at 375), `color: var(--text-color-secondary)`, `border-radius: var(--border-radius-05)`.
 - Icons: 20px. **Brand marks come from Simple Icons** (`simple-icons:linkedin`, `simple-icons:x`, `simple-icons:github`) via `astro-icon`, because Lucide has deprecated its brand icons. Use `lucide:globe` for "Web". Icons get `aria-hidden="true"` because the label names the link.
 - External links: `target="_blank" rel="me noopener"` plus `<span class="sr-only">(se abre en una pestaña nueva)</span>`.
-- States: hover → `--text-color-accent`. Focus-visible → global ring. Active → `translate: 0 1px`.
+- States: hover → `--text-color-accent`. Focus-visible → global ring. Active → `scale: 0.97`.
 - Content suggestion: rename "Twitter" → "X" only if the profile URL stays `x.com` (it is `x.com/gutierrezgaleed` today **[V]**).
 
 ### 7.5 Section navigation
@@ -902,7 +902,7 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
 
 | Variant | Spec |
 | --- | --- |
-| **Primary** (`a-button a-button--primary`) | 44px min height, `--spacing-5` inline padding, `--border-radius-05`, `@mixin label`. Fill `--background-color-accent`, text `--text-color-on-accent`. Hover: `--background-color-hover-accent`. Active: `translate: 0 1px`. **One per page:** the Contacto CTA ("Escribime" → `mailto:`) |
+| **Primary** (`a-button a-button--primary`) | 44px min height, `--spacing-5` inline padding, `--border-radius-05`, `@mixin label`. Fill `--background-color-accent`, text `--text-color-on-accent`. Hover: `--background-color-hover-accent`. Active: `scale: 0.97`. **One per page:** the Contacto CTA ("Escribime" → `mailto:`) |
 | **Primary + wipe** (`… a-button--wipe`, opt-in on that same CTA) | `::before` in `--background-color-hover-accent`, `skewX(-33deg) translateX(-110%)` → `translateX(-10%)` on hover/focus-visible (HL2 **[V]**). The `::before` exists only under `no-preference`. Under reduced motion, the base hover fill applies |
 | **Secondary** (`a-button a-button--secondary`) | transparent fill, `--border-color-strong` border, `--text-color-primary`. Hover: **inversion** to `--background-color-inverse` + `--text-color-inverse` (BM `hover:bg-white hover:text-ink` / HL2 `.inverted` **[V]**) |
 | **Text action** (`a-link-action`) | inline flex, 6px gap, 44px min height, `@mixin label`, `--text-color-accent`. Hover: `--text-color-hover-accent` + icon nudge (`a-link-action__icon`) |
@@ -1004,8 +1004,7 @@ columns stacked, each with an `<h3>` (`@mixin label`, `--text-color-tertiary`).
 | `--duration-base` | 200ms | buttons, card border/bg (HL2 & BM 200ms **[V]**) |
 | `--duration-slow` | 300ms | indicator grow, wipe, media scale (BM underline 300ms, HL2 wipe 300ms **[V]**) |
 | `--ease-standard` | `cubic-bezier(.4, 0, .2, 1)` | BM default **[V]** |
-| `--ease-out` | `cubic-bezier(0, 0, .2, 1)` | BM `--ease-out` **[V]**. Entering/growing |
-| `--ease-in` | `cubic-bezier(.4, 0, 1, 1)` | [P] exits (use ~70% of the enter duration) |
+| `--ease-out` | `cubic-bezier(.23, 1, .32, 1)` | [P] Strong ease-out (Emil Kowalski): it moves at once, so feedback feels instant. Replaces BM `cubic-bezier(0, 0, .2, 1)` **[V]**, which starts too soft. Entering/growing, press |
 
 ### 8.2 Behaviors
 
@@ -1017,10 +1016,10 @@ columns stacked, each with an `<h3>` (`@mixin label`, `--text-color-tertiary`).
 | Arrow nudge | `transform: translateX(2px)` | base / out |
 | Bento media zoom | `transform: scale(1.03)` | slow / out |
 | Primary CTA wipe | `transform` on `::before` | slow / out |
-| Press | `transform: translateY(1px)` | instant / standard |
+| Press | `scale: 0.97` (transition only under `no-preference`) | instant / out |
 | Theme switch | **no transition** (suppressed 2 frames) | — |
 | Anchor scroll | `scroll-behavior: smooth` only under `prefers-reduced-motion: no-preference` | — |
-| 404 walk-in (§7.15) | `transform` on the walker, its card and legs. Plays once on load, then rests on the static pose | 2.4s in total (4 × 0.6s steps), out / standard. Under 5s, so WCAG 2.2.2 needs no pause control |
+| 404 walk-in (§7.15) | `transform` on the walker, its card and legs. Plays once on load, then rests on the static pose | 2.4s in total (4 × 0.6s steps). Walker `linear` (it moves at the legs' constant pace; a decelerating curve would slide it while the legs still step), card and legs standard. Under 5s, so WCAG 2.2.2 needs no pause control |
 
 Rules:
 
@@ -1039,6 +1038,7 @@ There is **no global kill switch** (no `transition-duration: 0.01ms` on `*`). Th
 | Nav underline, card accent bar | grow over 300ms | **appear instantly** (final state kept, no transition) |
 | Arrow nudge, media zoom | animated | dropped entirely |
 | Primary CTA diagonal wipe | animated | dropped. The plain hover fill applies |
+| Press (buttons, theme toggle, social links) | `scale: 0.97` over 100ms | **snaps** to 0.97 (same feedback, no transition) |
 | Color / background / border changes | 150–200ms | **unchanged**. They aren't motion |
 | Anchor scrolling | smooth | instant |
 | 404 walk-in | plays once (2.4s) | dropped. The static pose is the final frame |
@@ -1444,8 +1444,7 @@ optimize({
   --duration-base: 200ms;
   --duration-slow: 300ms;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 ```
 
@@ -1792,13 +1791,21 @@ a:not([class]) {
     color var(--duration-base) var(--ease-standard);
 
   &:active {
-    translate: 0 1px;
+    scale: 0.97;
   }
 
   &:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.45;
     cursor: not-allowed;
-    translate: none;
+    scale: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard),
+      color var(--duration-base) var(--ease-standard),
+      scale var(--duration-instant) var(--ease-out);
   }
 
   @mixin label;
@@ -1999,7 +2006,13 @@ The modules for the patterns that need more than tokens:
   }
 
   &:active {
-    translate: 0 1px;
+    scale: 0.97;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      scale var(--duration-instant) var(--ease-out);
   }
 
   /* An author `display` (the Uno `grid` class) would beat the UA [hidden] rule */

@@ -75,7 +75,7 @@
 	transform-box: fill-box;
 
 	@media (prefers-reduced-motion: no-preference) {
-		animation: not-found-approach 2.4s var(--ease-out) both;
+		animation: not-found-approach 2.4s linear both;
 	}
 }
 
