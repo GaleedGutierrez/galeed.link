@@ -76,7 +76,7 @@ export const GET: APIRoute = async () => {
 				: `- ${toMarkdownText(`${title}: ${[`${details} · proyecto privado`, description].filter(Boolean).join('. ')}`)}`;
 		}),
 		'',
-		'## Side projects recientes',
+		'## Laboratorio: proyectos personales recientes',
 		'',
 		...projects.map(({ title, href, meta, description }) =>
 			link(title, href, [meta, description].filter(Boolean).join('. ')),
@@ -105,10 +105,10 @@ export const GET: APIRoute = async () => {
 		),
 		'',
 		toMarkdownText(
-			`Cursos recientes (${courses.total} certificados en ${new Intl.ListFormat('es').format(courses.platforms)}):`,
+			`Cursos destacados (${courses.total} certificados en ${new Intl.ListFormat('es').format(courses.platforms)}):`,
 		),
 		'',
-		...courses.recent.map(({ title, href, platform, date }) => {
+		...courses.featured.map(({ title, href, platform, date }) => {
 			const details = `${platform.name} · ${date.getFullYear()}`;
 
 			return href

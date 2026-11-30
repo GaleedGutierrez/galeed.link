@@ -14,20 +14,35 @@ const { region, country, countryCode } = PROFILE.location;
 		styles['system-bar'],
 	]}
 >
-	<p class={styles['system-bar__meta']}>
-		{region}, <abbr title={country}>{countryCode}</abbr>
+	<div class="flex min-w-0 items-center gap-x-2">
+		<p class={styles['system-bar__meta']}>
+			{/* Truncates first: the hero says "Jujuy, Argentina" in full. */}
+			<span class={styles['system-bar__location']}>
+				{region}, <abbr title={country}>{countryCode}</abbr>
+			</span>
+			{PROFILE.isAvailable && (
+				<>
+					<span aria-hidden="true">·</span>
+					<span class={styles['system-bar__status']}>
+						<span
+							aria-hidden="true"
+							class="a-chip__dot"
+						/>
+						Disponible
+					</span>
+				</>
+			)}
+		</p>
+		{/* Outside the <p>, so the location truncates before it. Contacto is
+		 the page's last section, so the invite sits next to the status. */}
 		{PROFILE.isAvailable && (
-			<>
-				<span aria-hidden="true"> · </span>
-				<span class={styles['system-bar__status']}>
-					<span
-						aria-hidden="true"
-						class="a-chip__dot"
-					/>
-					Disponible
-				</span>
-			</>
+			<a
+				class={styles['system-bar__link']}
+				href="#contacto"
+			>
+				Escribime
+			</a>
 		)}
-	</p>
+	</div>
 	<ThemeToggle />
 </div>

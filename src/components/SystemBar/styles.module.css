@@ -5,18 +5,52 @@
 }
 
 .system-bar__meta {
-	overflow: hidden;
+	display: flex;
+	gap: calc(6 * var(--rem-scale));
+	align-items: center;
 	min-inline-size: 0;
 	color: var(--text-color-tertiary);
 	white-space: nowrap;
-	text-overflow: ellipsis;
 
 	@mixin micro;
 }
 
+.system-bar__location {
+	overflow: hidden;
+	min-inline-size: 0;
+	text-overflow: ellipsis;
+}
+
 .system-bar__status {
 	display: inline-flex;
+	flex-shrink: 0;
 	gap: calc(6 * var(--rem-scale));
 	align-items: center;
 	color: var(--text-color-success);
+}
+
+/* Never truncated: the location and status shrink first. */
+.system-bar__link {
+	position: relative;
+	flex-shrink: 0;
+	color: var(--text-color-accent);
+	text-decoration-line: underline;
+	text-decoration-thickness: var(--border-025);
+	text-underline-offset: 0.2em;
+	transition: color var(--duration-fast) var(--ease-standard);
+	touch-action: manipulation;
+
+	/* 44px hit area (SC 2.5.5), centered on the text line */
+	&::after {
+		position: absolute;
+		inset-block: calc((100% - var(--spacing-11)) / 2);
+		inset-inline: 0;
+		content: "";
+	}
+
+	&:hover {
+		color: var(--text-color-hover-accent);
+	}
+
+	@mixin micro;
 }

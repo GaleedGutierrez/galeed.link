@@ -591,32 +591,34 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  ┌───────────────────────────────── viewport (bg: primary ≥640, secondary <640) ───────────────────────┐
  │                                    ↕ page block margin (0 / 32 / 48)                                │
  │        ┌──── .shell  max-width: 30rem (480px) · --border-radius-2 · border · shell shadow ──────┐   │
- │        │ SYSTEM BAR  [mono: AR · DISPONIBLE ●]                      [ ☼/☾ theme toggle ]      │   │
+ │        │ SYSTEM BAR  [mono: AR · ● DISPONIBLE ESCRIBIME]            [ ☼/☾ theme toggle ]      │   │
  │        │━━━━━━━━━━━━━━━━━━━━━━━━━━ 2px --border-color-accent rule (HL2 nav) ━━━━━━━━━━━━━━━━━━━━│   │
  │        │ ┌──────────────────────── portrait 1:1 (5:4 <640), grayscale, fade → surface ────────┐ │   │
  │        │ └────────────────────────────────────────────────────────────────────────────────────┘ │   │
  │        │                    Galeed Gutierrez          ← h1 @mixin heading-xl                    │   │
  │        │                    Frontend developer        ← p  @mixin heading-md                    │   │
- │        │          [in LinkedIn]  [X/Twitter]  [GitHub]  [Web]   ← 4-col social row               │   │
- │        │   BIO   FREELANCE   PROYECTOS   OPEN SOURCE   CONTACTO  ← nav (scrolls; sticky)        │   │
+ │        │          [in LinkedIn]  [X/Twitter]  [GitHub]  [Portfolio] ← 4-col social row           │   │
+ │        │   BIO   FREELANCE   LAB   OPEN SOURCE   CONTACTO  ← nav (scrolls; sticky)              │   │
  │        │ ─────────────────────────────────────────────── hairline                                │   │
  │        │ 01  Bio                                                                                │   │
  │        │     SOBRE MÍ            │ STACK TECH                                                   │   │
- │        │     ◇ Argentina         │ [REACT] [ASTRO] [TYPESCRIPT]                                 │   │
- │        │     ◇ Tecnología …      │ [TAILWIND CSS] [NODE.JS]                                     │   │
+ │        │     ◇ Gym               │ [REACT] [ASTRO] [TYPESCRIPT]                                 │   │
+ │        │     ◇ Hiking …          │ [TAILWIND CSS] [NODE.JS]                                     │   │
  │        │                       ↕ 32px                                                            │   │
  │        │ 02  Trabajo freelance                                        VER TODO →                │   │
  │        │     [captura] título · meta · descripción · chips   ← tile (§7.9), full width           │   │
- │        │ 03  Side projects   → 2-col bento (featured tile spans 2)                              │   │
+ │        │ 03  Laboratorio     → 2-col bento (featured tile spans 2)                              │   │
  │        │ 04  Open source     → tiles (§7.9), owner/repo in mono                                 │   │
- │        │ 05  Formación       → studies + recent courses (§7.16)                                 │   │
+ │        │ 05  Formación       → studies + featured courses (§7.16)                               │   │
  │        │ 06  Contacto        → lead + ONE primary CTA + secondary                               │   │
  │        │ ─────────────────────────────────────────────── footer (mono micro, centered)           │   │
  │        └────────────────────────────────────────────────────────────────────────────────────────┘   │
  └─────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Section IDs (fixes issue 1): `#bio`, `#freelance`, `#proyectos`, `#open-source`, `#formacion`, `#contacto`. Nav labels match the section h2 text. Suggested short nav labels: _Bio · Freelance · Proyectos · Open source · Formación · Contacto_.
+Section IDs (fixes issue 1): `#bio`, `#freelance`, `#laboratorio`, `#open-source`, `#formacion`, `#contacto`. Nav labels match the section h2 text. Short nav labels: _Bio · Freelance · Lab · Open source · Formación · Contacto_.
+
+The side projects section is titled _Laboratorio_ (owner's choice, 2026-11-30): several entries are course projects, and a lab is where things get tried, so practice work doesn't pass for client work.
 
 > Freelance, Side projects, Open source, and Contacto had **no content on the live site** at inspection time. This document specifies their containers and components. The actual entries are content work.
 
@@ -742,7 +744,7 @@ Conventions (§9):
 
 ```text
 ┌───────────────────────────────────────────────────────────────┐
-│ AR · DISPONIBLE ●                                     [☼]     │  h 52px, px --spacing-gutter, py --spacing-2
+│ AR · ● DISPONIBLE ESCRIBIME                           [☼]     │  h 52px, px --spacing-gutter, py --spacing-2
 └━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┘  2px --border-color-accent (decorative)
 ```
 
@@ -750,7 +752,8 @@ Conventions (§9):
 - Left: `@mixin micro`, `color: var(--text-color-tertiary)`.
   - The location is `Jujuy, <abbr title="Argentina">AR</abbr>` (`PROFILE.location`): the country code stays short and the `<abbr>` gives its expansion (SC 3.1.4). The hero says "Jujuy, Argentina" in full.
   - The optional availability dot is `--text-color-success` plus text, never the dot alone.
-  - Long strings truncate with `min-inline-size: 0; text-overflow: ellipsis`, and the full text is also in the hero. Keep it short.
+  - Long strings truncate with `min-inline-size: 0; text-overflow: ellipsis`, and the full text is also in the hero. Keep it short. Only the location truncates (`system-bar__location`): the status and the link never shrink, so at 320px it reads "JUJUY… · ● DISPONIBLE ESCRIBIME".
+  - **Escribime** (owner's choice, 2026-11-30): with availability on, a micro link to `#contacto` follows the status, because Contacto is the page's last section. `--text-color-accent`, underlined (color is not the only signal), and a `::after` 44px hit area like the toggle's. It sits outside the `<p>`, whose overflow would clip that area.
 - **Theme toggle (one button, two states):** the decision was two states. A toggle that sits permanently in the site chrome is a quick comfort adjustment ("too bright right now"), not a long-term setting. Two states cover that without giving up the return to System. The behavior is in §2.1 rules 4–5 and §2.3.
 
   ```astro
@@ -795,7 +798,7 @@ Conventions (§9):
 
 - `<ul class="grid grid-cols-4 gap-2 px-4" role="list">`. Each item is `<a class:list={['flex flex-col items-center justify-center gap-1 min-h-14', styles.link]}>`, with an **icon above a visible label** (GL pattern **[V]**, kept over LK's icon-only row).
 - Module `.link`: `@mixin label` (uppercase 14px, so `LINKEDIN` fits ~85px tiles at 375), `color: var(--text-color-secondary)`, `border-radius: var(--border-radius-05)`.
-- Icons: 20px. **Brand marks come from Simple Icons** (`simple-icons:linkedin`, `simple-icons:x`, `simple-icons:github`) via `astro-icon`, because Lucide has deprecated its brand icons. Use `lucide:globe` for "Web". Icons get `aria-hidden="true"` because the label names the link.
+- Icons: 20px. **Brand marks come from Simple Icons** (`simple-icons:linkedin`, `simple-icons:x`, `simple-icons:github`) via `astro-icon`, because Lucide has deprecated its brand icons. Use `lucide:globe` for "Portfolio" (galeedgutierrez.com; labelled "Web" until 2026-11-30, which didn't say where it went). Icons get `aria-hidden="true"` because the label names the link.
 - External links: `target="_blank" rel="me noopener"` plus `<span class="sr-only">(se abre en una pestaña nueva)</span>`.
 - States: hover → `--text-color-accent`. Focus-visible → global ring. Active → `scale: 0.97`.
 - Content suggestion: rename "Twitter" → "X" only if the profile URL stays `x.com` (it is `x.com/gutierrezgaleed` today **[V]**).
@@ -863,7 +866,8 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
 
 ### 7.9 Project / bento card (Freelance, Side projects, Open source)
 
-- Grid: §5.3. The card is an `<a class:list={['flex flex-col gap-2', styles.tile]}>`, with `--border-radius-1` and `--text-color-primary`. There is no border around the whole tile, following LK's open style **[V]**.
+- Grid: §5.3. The card is an `<article class:list={['flex flex-col gap-2', styles['tile-card']]}>` (`position: relative`), with `--border-radius-1` and `--text-color-primary`. There is no border around the whole tile, following LK's open style **[V]**.
+- Stretched link (2026-11-30): only the title is the `<a>`, so its accessible name is the title plus "(se abre en una pestaña nueva)", not every paragraph of the card (a whole-card link failed SC 2.5.3 once named with `aria-labelledby`). Its `::after` (`position: absolute; inset: 0`) spreads the hit area over the card. Trade-off: the description text can't be selected on linked tiles.
 - Media: `<Picture>` in a
   `<figure class:list={['relative overflow-hidden aspect-video', styles.media]}>`
   on every tile, featured or not. The project screenshots are 16:10 (2560×1600
@@ -878,20 +882,28 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
   - Hover: `img { scale: 1.03 }` over 300ms (BM uses 1.05 **[V]**; reduced here to stay subtle).
 - Title: `@mixin body-md var(--fw-bold)` (LK uses 18/500 **[V]**). Meta: `@mixin micro`, `--text-color-tertiary` (stack · year).
 - Description (optional): `@mixin body-sm`, `--text-color-secondary`, `line-clamp-3`. The full text lives on the project page, so the clamp is acceptable.
-- Focus-visible: ring on the `<a>` (wraps the media). `outline-offset: 2px` keeps it visible around the image.
+- Focus-visible: the global ring on the title `<a>` only. The card gets no second ring.
 - Missing image: a `--background-color-tertiary` block with the project initial in `@mixin heading-xl` and `--text-color-tertiary`. Never collapse the tile height.
 - Chips (optional): a `flex flex-wrap gap-2` row of §7.7 chips under the
   description, status first (freelance: status + "Privado"; open source:
   status, language, `PR #n`). A chip label can open with an abbreviation (`ChipLabel`): `Chip` renders it as `<abbr title="Pull request">PR</abbr>` (SC 3.1.4).
-- Private work (no `href`): the root is an `<article>` instead of an `<a>`, with
-  no new-tab text. The image zoom is scoped to `.tile-card:any-link`, so the
-  static tile never reacts to hover.
+- Linked tiles end the title row with `lucide:arrow-up-right` (16px,
+  `--text-color-tertiary`, centered on the first line with
+  `calc((1lh - 16px) / 2)`). On hover the title turns `--text-color-accent`
+  and gets a 2px underline, and the arrow turns accent and moves `2px -2px`,
+  as in the Formación rows (§7.16): color is not the only signal (2026-11-30).
+- Hover runs on the card through
+  `.tile-card:has(.tile-card__title:any-link:hover)` (image zoom, arrow) and
+  `.tile-card__title:any-link:hover` (title color and underline).
+- Private work (no `href`): the title is a `<span>`, with no arrow, no new-tab
+  text and no `::after`. Every hover selector needs `:any-link`, so the static
+  tile never reacts to hover.
 - Each section's first tile is featured (`col-span-full`). With one project per
   section, freelance and open source show a single full-width tile.
 
 ### 7.10 Open source tile
 
-- The §7.9 tile. Title: `owner/repo` with `.tile-card__title--code`
+- The §7.9 tile. Title: `owner/repo` with `.tile-card__heading--code`
   (`font-family: var(--font-mono)`, `font-size: var(--f-body-sm)`,
   `font-weight: var(--fw-medium)`, `overflow-wrap: anywhere`).
 - Description: the pull request title, or the project description when there
@@ -914,7 +926,12 @@ All buttons: labels never wrap mid-word. Allow two-line labels only on mobile vi
 
 ### 7.12 Contacto section
 
-- A `@mixin body-lg` sentence in `--text-color-secondary`, then a button row `class="flex flex-wrap gap-3"`:
+- A `@mixin body-lg` sentence in `--text-color-secondary`.
+- The address in plain text (`@mixin body-lg`, `--text-color-primary`, `overflow-wrap: anywhere`), for webmail users with no mail app for the `mailto:` (owner's choice, 2026-11-30).
+  - Beside it a **Copiar** button (`a-link-action`, 16px `lucide:copy`; `src/scripts/copyButton.ts`, Clipboard API). It ships `hidden` and the script shows it only where `navigator.clipboard` exists, so without JS the text stays and the button never appears.
+  - After a click the label reads "Copiado" and the icon turns to `lucide:check` for 2s, in place, so the row never reflows (not color alone). A failure reads "No se pudo copiar". The visible label is `aria-hidden`; the name stays "Copiar email" (SC 2.5.3). An `sr-only` `role="status"` after the button, outside it, announces "Email copiado".
+  - The block sits inside the `<!--email_off-->` comments with the CTA, so Cloudflare doesn't obfuscate the address.
+- Then a button row `class="flex flex-wrap gap-3"`:
   - **Primary** "Escribime" (`mailto:`), with an `sr-only` "por email" after the label (SC 2.4.9);
   - **Secondary** "LinkedIn" or "Agendar llamada".
 - **No form by default.** A static mailto keeps the hub dependency-free. If a form is added later:
@@ -930,12 +947,10 @@ All buttons: labels never wrap mid-word. Allow two-line labels only on mobile vi
 
 ### 7.14 Bio block
 
-- No lead paragraph (owner's choice, 2026-11-24). galeed.link is a compressed, linktree-style hub: the two columns are the whole bio. Who Galeed is, the studies and the project detail live on galeedgutierrez.com, the Web link in the social row.
+- No lead paragraph (owner's choice, 2026-11-24). galeed.link is a compressed, linktree-style hub: the two columns are the whole bio. Who Galeed is, the studies and the project detail live on galeedgutierrez.com, the Portfolio link in the social row.
 - Spec sheet: `<div class="grid grid-cols-[1fr_1px_1fr] gap-4">` (§5.3) with two `<section>` columns. Each column has an `<h3>` "SOBRE MÍ" / "STACK TECH". The `h3` element default is `@mixin label`, and the module sets `--text-color-tertiary`.
   - The columns are separated by `<div class={styles.rule} aria-hidden="true">`, a 1px track in `--border-color-primary`.
-- _Sobre mí:_ `<ul class="flex flex-col gap-2" role="list">`, items `class="inline-flex gap-2 items-start"` in `@mixin body-md`, each with an 18px Lucide icon in `--text-color-tertiary`, `aria-hidden`. Suggested mapping:
-  - Argentina → `lucide:map-pin`
-  - Tecnología → `lucide:cpu`
+- _Sobre mí:_ `<ul class="flex flex-col gap-2" role="list">`, items `class="inline-flex gap-2 items-start"` in `@mixin body-md`, each with an 18px Lucide icon in `--text-color-tertiary`, `aria-hidden`. Only what the page doesn't already say: the location is in the system bar and the technology in _Stack tech_, so "Argentina" and "Tecnología" are gone (owner's choice, 2026-11-30). Mapping:
   - Gym → `lucide:dumbbell`
   - Hiking → `lucide:mountain`
   - Juegos de mesa → `lucide:dices`
@@ -970,8 +985,8 @@ columns stacked, each with an `<h3>` (`@mixin label`, `--text-color-tertiary`).
     (`@mixin micro`, `--text-color-tertiary`: institution · years; the year
     range is `white-space: nowrap`) and a status chip (§7.7): `EN CURSO`
     (info) or `EGRESADO` (success).
-- **Cursos recientes:** the 5 latest course certificates (learning paths and
-  programs are only counted), same hairline rows.
+- **Cursos destacados:** 5 course certificates picked by relevance (`FEATURED_COURSE_IDS` in `hub.ts`: Astro, React, Playwright, accesibilidad, performance; owner's choice, 2026-11-30), not by date. Learning paths and
+  programs are only counted. Same hairline rows.
   - A row with a diploma page is an `<a target="_blank">` of at least 44px:
     title (`@mixin body-md`), meta (platform · year, micro tertiary) and a
     trailing 16px `lucide:arrow-up-right` in `--text-color-tertiary`. Hover

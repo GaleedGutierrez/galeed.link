@@ -1,6 +1,7 @@
 ---
 import Chip from '@components/Chip/index.astro';
 import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 
 import type { TileItem } from '@/types/designTokens';
 
@@ -17,18 +18,13 @@ const { item } = Astro.props;
 const sizes = item.featured
 	? '(min-width: 40em) 448px, min(calc(100vw - 32px), 448px)'
 	: '(min-width: 40em) 218px, min(calc(50vw - 22px), 218px)';
-// Private work has no URL: the tile is a static <article>, with no hover.
-const Tag = item.href ? 'a' : 'article';
-const linkProps = item.href
-	? { href: item.href, rel: 'noopener', target: '_blank' }
-	: {};
 const hasChips = Boolean(item.status ?? item.chips?.length);
 ---
 
-<Tag
-	class:list={['flex flex-col gap-2', styles['tile-card']]}
-	{...linkProps}
->
+<!-- Stretched link: only the title is the link (its name is the title, not
+ every paragraph), and its ::after spreads the hit area over the card.
+ Private work has no URL: a static tile, with no hover. -->
+<article class:list={['flex flex-col gap-2', styles['tile-card']]}>
 	<figure
 		class:list={[
 			// 16:9 for every tile: the shared-assets screenshots are 16:10, so
@@ -64,11 +60,33 @@ const hasChips = Boolean(item.status ?? item.chips?.length);
 	</figure>
 	<span
 		class:list={[
-			styles['tile-card__title'],
-			item.isCode && styles['tile-card__title--code'],
+			'flex items-start justify-between gap-2',
+			styles['tile-card__heading'],
+			item.isCode && styles['tile-card__heading--code'],
 		]}
 	>
-		{item.title}
+		{item.href ? (
+			<a
+				class={styles['tile-card__title']}
+				href={item.href}
+				rel="noopener"
+				target="_blank"
+			>
+				{item.title}
+				<span class="sr-only">(se abre en una pestaña nueva)</span>
+			</a>
+		) : (
+			<span class={styles['tile-card__title']}>{item.title}</span>
+		)}
+		{/* Only links get the arrow: a private tile must not look clickable. */}
+		{item.href && (
+			<Icon
+				aria-hidden="true"
+				class={styles['tile-card__icon']}
+				name="lucide:arrow-up-right"
+				size={16}
+			/>
+		)}
 	</span>
 	{item.meta && <span class={styles['tile-card__meta']}>{item.meta}</span>}
 	{item.description && (
@@ -89,5 +107,4 @@ const hasChips = Boolean(item.status ?? item.chips?.length);
 			))}
 		</span>
 	)}
-	{item.href && <span class="sr-only">(se abre en una pestaña nueva)</span>}
-</Tag>
+</article>

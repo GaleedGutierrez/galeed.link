@@ -10,7 +10,7 @@ import styles from './styles.module.css';
 interface Props {
 	studies: StudyItem[];
 	courses: {
-		recent: CourseItem[];
+		featured: CourseItem[];
 		total: number;
 		platforms: string[];
 	};
@@ -55,14 +55,14 @@ const platforms = new Intl.ListFormat('es').format(courses.platforms);
 			</ul>
 		</section>
 	)}
-	{courses.recent.length > 0 && (
+	{courses.featured.length > 0 && (
 		<section class="flex flex-col gap-1">
-			<h3 class={styles['education__heading']}>Cursos recientes</h3>
+			<h3 class={styles['education__heading']}>Cursos destacados</h3>
 			<ul
 				class="flex flex-col"
 				role="list"
 			>
-				{courses.recent.map((course) => {
+				{courses.featured.map((course) => {
 					const meta = `${course.platform.name} · ${course.date.getFullYear()}`;
 
 					return (

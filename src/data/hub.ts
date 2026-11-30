@@ -51,8 +51,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
 	{
 		href: personalSchema.socialLinks.personalWebsite,
 		icon: 'lucide:globe',
-		label: 'Web',
-		srSuffix: 'personal',
+		// Says where it goes: "Web" didn't, and needed a hidden "personal".
+		label: 'Portfolio',
 	},
 ];
 
@@ -286,7 +286,19 @@ export const getStudies = (): StudyItem[] =>
 		};
 	});
 
-const RECENT_COURSES_COUNT = 5;
+/**
+ * The courses the Formación section lists, by shared-assets `id`, in display
+ * order: each one backs something the page itself shows (the stack, the axe
+ * tests, the AAA contrast, the Lighthouse budgets). Picked by relevance, not
+ * date: the latest certificates weren't frontend.
+ */
+const FEATURED_COURSE_IDS = [
+	'platzi-6207', // Creación de Páginas Web con Astro
+	'platzi-7395', // React.js
+	'platzi-5679', // Automatización de Test con Playwright
+	'platzi-1802', // Accesibilidad Web
+	'codely-web-performance', // Web Performance
+] as const;
 
 const toCourse = (certificate: Certificate): CourseItem => ({
 	title: certificate.title,
@@ -300,13 +312,15 @@ const toCourse = (certificate: Certificate): CourseItem => ({
 });
 
 /**
- * The latest course certificates and a tally of all of them. Learning paths
+ * The featured course certificates and a tally of all of them. Learning paths
  * and programs count in the tally but aren't listed as courses.
- * @returns The recent courses, the certificate count and the platforms that
+ * @returns The featured courses, the certificate count and the platforms that
  * issued them, the one with most certificates first.
+ * @throws When a featured id is no longer a course in shared-assets, so a
+ * stale pick fails the build instead of silently shrinking the list.
  */
 export const getCourses = (): {
-	recent: CourseItem[];
+	featured: CourseItem[];
 	total: number;
 	platforms: string[];
 } => {
@@ -317,11 +331,19 @@ export const getCourses = (): {
 	}
 
 	return {
-		recent: certificates
-			.filter(({ kind }) => kind === 'course')
-			.toSorted((a, b) => b.date.getTime() - a.date.getTime())
-			.slice(0, RECENT_COURSES_COUNT)
-			.map((certificate) => toCourse(certificate)),
+		featured: FEATURED_COURSE_IDS.map((id) => {
+			const certificate = certificates.find(
+				(item) => item.id === id && item.kind === 'course',
+			);
+
+			if (!certificate) {
+				throw new Error(
+					`Featured course "${id}" not found in shared-assets`,
+				);
+			}
+
+			return toCourse(certificate);
+		}),
 		total: certificates.length,
 		platforms: counts
 			.entries()
