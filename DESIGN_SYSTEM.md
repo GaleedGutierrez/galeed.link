@@ -866,7 +866,8 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
 
 ### 7.9 Project / bento card (Freelance, Side projects, Open source)
 
-- Grid: §5.3. The card is an `<a class:list={['flex flex-col gap-2', styles.tile]}>`, with `--border-radius-1` and `--text-color-primary`. There is no border around the whole tile, following LK's open style **[V]**.
+- Grid: §5.3. The card is an `<article class:list={['flex flex-col gap-2', styles['tile-card']]}>` (`position: relative`), with `--border-radius-1` and `--text-color-primary`. There is no border around the whole tile, following LK's open style **[V]**.
+- Stretched link (2026-11-30): only the title is the `<a>`, so its accessible name is the title plus "(se abre en una pestaña nueva)", not every paragraph of the card (a whole-card link failed SC 2.5.3 once named with `aria-labelledby`). Its `::after` (`position: absolute; inset: 0`) spreads the hit area over the card. Trade-off: the description text can't be selected on linked tiles.
 - Media: `<Picture>` in a
   `<figure class:list={['relative overflow-hidden aspect-video', styles.media]}>`
   on every tile, featured or not. The project screenshots are 16:10 (2560×1600
@@ -881,7 +882,7 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
   - Hover: `img { scale: 1.03 }` over 300ms (BM uses 1.05 **[V]**; reduced here to stay subtle).
 - Title: `@mixin body-md var(--fw-bold)` (LK uses 18/500 **[V]**). Meta: `@mixin micro`, `--text-color-tertiary` (stack · year).
 - Description (optional): `@mixin body-sm`, `--text-color-secondary`, `line-clamp-3`. The full text lives on the project page, so the clamp is acceptable.
-- Focus-visible: ring on the `<a>` (wraps the media). `outline-offset: 2px` keeps it visible around the image.
+- Focus-visible: the global ring on the title `<a>` only. The card gets no second ring.
 - Missing image: a `--background-color-tertiary` block with the project initial in `@mixin heading-xl` and `--text-color-tertiary`. Never collapse the tile height.
 - Chips (optional): a `flex flex-wrap gap-2` row of §7.7 chips under the
   description, status first (freelance: status + "Privado"; open source:
@@ -891,9 +892,12 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
   `calc((1lh - 16px) / 2)`). On hover the title turns `--text-color-accent`
   and gets a 2px underline, and the arrow turns accent and moves `2px -2px`,
   as in the Formación rows (§7.16): color is not the only signal (2026-11-30).
-- Private work (no `href`): the root is an `<article>` instead of an `<a>`, with
-  no arrow and no new-tab text. The image zoom and the title hover are scoped
-  to `.tile-card:any-link`, so the static tile never reacts to hover.
+- Hover runs on the card through
+  `.tile-card:has(.tile-card__title:any-link:hover)` (image zoom, arrow) and
+  `.tile-card__title:any-link:hover` (title color and underline).
+- Private work (no `href`): the title is a `<span>`, with no arrow, no new-tab
+  text and no `::after`. Every hover selector needs `:any-link`, so the static
+  tile never reacts to hover.
 - Each section's first tile is featured (`col-span-full`). With one project per
   section, freelance and open source show a single full-width tile.
 

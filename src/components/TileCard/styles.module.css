@@ -1,4 +1,5 @@
 .tile-card {
+	position: relative;
 	border-radius: var(--border-radius-1);
 	color: var(--text-color-primary);
 }
@@ -13,7 +14,7 @@
 			transition: scale var(--duration-slow) var(--ease-out);
 
 			/* Only links react: a private tile is a static block. */
-			.tile-card:any-link:hover & {
+			.tile-card:has(.tile-card__title:any-link:hover) & {
 				scale: 1.03;
 			}
 		}
@@ -36,7 +37,7 @@
    the Formación rows). */
 .tile-card__title {
 	@media (hover: hover) {
-		.tile-card:any-link:hover & {
+		&:any-link:hover {
 			color: var(--text-color-accent);
 			text-decoration-line: underline;
 			text-decoration-thickness: var(--border-05);
@@ -49,6 +50,13 @@
 	}
 }
 
+/* The link's hit area is the whole card (stretched link). */
+.tile-card__title:any-link::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
 /* Centered on the title's first line. */
 .tile-card__icon {
 	flex-shrink: 0;
@@ -56,7 +64,7 @@
 	color: var(--text-color-tertiary);
 
 	@media (hover: hover) {
-		.tile-card:any-link:hover & {
+		.tile-card:has(.tile-card__title:any-link:hover) & {
 			color: var(--text-color-accent);
 		}
 	}
@@ -68,7 +76,7 @@
 	}
 
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.tile-card:any-link:hover & {
+		.tile-card:has(.tile-card__title:any-link:hover) & {
 			translate: 2px -2px;
 		}
 	}
