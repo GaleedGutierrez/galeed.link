@@ -609,7 +609,7 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  │        │     [captura] título · meta · descripción · chips   ← tile (§7.9), full width           │   │
  │        │ 03  Laboratorio     → 2-col bento (featured tile spans 2)                              │   │
  │        │ 04  Open source     → tiles (§7.9), owner/repo in mono                                 │   │
- │        │ 05  Formación       → studies + recent courses (§7.16)                                 │   │
+ │        │ 05  Formación       → studies + featured courses (§7.16)                               │   │
  │        │ 06  Contacto        → lead + ONE primary CTA + secondary                               │   │
  │        │ ─────────────────────────────────────────────── footer (mono micro, centered)           │   │
  │        └────────────────────────────────────────────────────────────────────────────────────────┘   │
@@ -970,8 +970,8 @@ columns stacked, each with an `<h3>` (`@mixin label`, `--text-color-tertiary`).
     (`@mixin micro`, `--text-color-tertiary`: institution · years; the year
     range is `white-space: nowrap`) and a status chip (§7.7): `EN CURSO`
     (info) or `EGRESADO` (success).
-- **Cursos recientes:** the 5 latest course certificates (learning paths and
-  programs are only counted), same hairline rows.
+- **Cursos destacados:** 5 course certificates picked by relevance (`FEATURED_COURSE_IDS` in `hub.ts`: Astro, React, Playwright, accesibilidad, performance; owner's choice, 2026-11-30), not by date. Learning paths and
+  programs are only counted. Same hairline rows.
   - A row with a diploma page is an `<a target="_blank">` of at least 44px:
     title (`@mixin body-md`), meta (platform · year, micro tertiary) and a
     trailing 16px `lucide:arrow-up-right` in `--text-color-tertiary`. Hover

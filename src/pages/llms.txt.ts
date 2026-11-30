@@ -105,10 +105,10 @@ export const GET: APIRoute = async () => {
 		),
 		'',
 		toMarkdownText(
-			`Cursos recientes (${courses.total} certificados en ${new Intl.ListFormat('es').format(courses.platforms)}):`,
+			`Cursos destacados (${courses.total} certificados en ${new Intl.ListFormat('es').format(courses.platforms)}):`,
 		),
 		'',
-		...courses.recent.map(({ title, href, platform, date }) => {
+		...courses.featured.map(({ title, href, platform, date }) => {
 			const details = `${platform.name} · ${date.getFullYear()}`;
 
 			return href

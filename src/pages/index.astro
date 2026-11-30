@@ -29,7 +29,7 @@ const [freelanceTiles, projectTiles, repoTiles] = await Promise.all([
 ]);
 const studies = getStudies();
 const courses = getCourses();
-const education = buildEducationSchema({ studies, courses: courses.recent });
+const education = buildEducationSchema({ studies, courses: courses.featured });
 const works = buildWorksSchema({
 	personId: PERSON_ID,
 	siteUrl: SITE_URL,
@@ -65,7 +65,7 @@ const sections = [
 		id: 'formacion',
 		label: 'Formación',
 		title: 'Formación',
-		isVisible: studies.length > 0 || courses.recent.length > 0,
+		isVisible: studies.length > 0 || courses.featured.length > 0,
 	},
 	{ id: 'contacto', label: 'Contacto', title: 'Contacto', isVisible: true },
 ]

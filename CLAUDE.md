@@ -120,7 +120,7 @@ docs are English.
   - `utilities/`: imported last (`.sr-only`, `.skip-link`, theme switching).
 - `src/components/<Name>/index.astro` + `styles.module.css`. `TileList` +
   `TileCard` render every project: freelance, side projects and open source.
-  `Education` renders the Formación section (studies and recent courses).
+  `Education` renders the Formación section (studies and featured courses).
 - `src/icons/`: astro-icon's local collection (`.svg` files, used as
   `name="file-name"`). Keep the folder even while empty (`.gitkeep`): without it
   the build warns and skips writing `.astro/icon.d.ts`.
