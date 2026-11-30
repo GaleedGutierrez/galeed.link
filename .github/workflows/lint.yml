@@ -120,4 +120,4 @@ jobs:
           # template, a looser config.
           VALIDATE_MARKDOWN: false
           # Agent skills are third-party files, installed as-is.
-          FILTER_REGEX_EXCLUDE: (^|/)\.(agents|claude)/
+          FILTER_REGEX_EXCLUDE: (^|/)\.(agents|claude|codex)/|^\.github/(agents|hooks|skills)/

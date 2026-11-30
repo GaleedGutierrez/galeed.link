@@ -2,6 +2,9 @@
 # core.autocrlf says (it is `true` by default on Windows).
 * text=auto eol=lf
 
+# Windows batch files: cmd.exe misreads labels (goto, call) in LF files.
+*.cmd text eol=crlf
+
 # Binary assets: never convert or diff them as text.
 *.avif binary
 *.gif binary
