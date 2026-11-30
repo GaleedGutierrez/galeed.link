@@ -602,8 +602,8 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  │        │ ─────────────────────────────────────────────── hairline                                │   │
  │        │ 01  Bio                                                                                │   │
  │        │     SOBRE MÍ            │ STACK TECH                                                   │   │
- │        │     ◇ Argentina         │ [REACT] [ASTRO] [TYPESCRIPT]                                 │   │
- │        │     ◇ Tecnología …      │ [TAILWIND CSS] [NODE.JS]                                     │   │
+ │        │     ◇ Gym               │ [REACT] [ASTRO] [TYPESCRIPT]                                 │   │
+ │        │     ◇ Hiking …          │ [TAILWIND CSS] [NODE.JS]                                     │   │
  │        │                       ↕ 32px                                                            │   │
  │        │ 02  Trabajo freelance                                        VER TODO →                │   │
  │        │     [captura] título · meta · descripción · chips   ← tile (§7.9), full width           │   │
@@ -933,9 +933,7 @@ All buttons: labels never wrap mid-word. Allow two-line labels only on mobile vi
 - No lead paragraph (owner's choice, 2026-11-24). galeed.link is a compressed, linktree-style hub: the two columns are the whole bio. Who Galeed is, the studies and the project detail live on galeedgutierrez.com, the Web link in the social row.
 - Spec sheet: `<div class="grid grid-cols-[1fr_1px_1fr] gap-4">` (§5.3) with two `<section>` columns. Each column has an `<h3>` "SOBRE MÍ" / "STACK TECH". The `h3` element default is `@mixin label`, and the module sets `--text-color-tertiary`.
   - The columns are separated by `<div class={styles.rule} aria-hidden="true">`, a 1px track in `--border-color-primary`.
-- _Sobre mí:_ `<ul class="flex flex-col gap-2" role="list">`, items `class="inline-flex gap-2 items-start"` in `@mixin body-md`, each with an 18px Lucide icon in `--text-color-tertiary`, `aria-hidden`. Suggested mapping:
-  - Argentina → `lucide:map-pin`
-  - Tecnología → `lucide:cpu`
+- _Sobre mí:_ `<ul class="flex flex-col gap-2" role="list">`, items `class="inline-flex gap-2 items-start"` in `@mixin body-md`, each with an 18px Lucide icon in `--text-color-tertiary`, `aria-hidden`. Only what the page doesn't already say: the location is in the system bar and the technology in _Stack tech_, so "Argentina" and "Tecnología" are gone (owner's choice, 2026-11-30). Mapping:
   - Gym → `lucide:dumbbell`
   - Hiking → `lucide:mountain`
   - Juegos de mesa → `lucide:dices`
