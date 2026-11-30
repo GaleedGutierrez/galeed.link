@@ -51,8 +51,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
 	{
 		href: personalSchema.socialLinks.personalWebsite,
 		icon: 'lucide:globe',
-		label: 'Web',
-		srSuffix: 'personal',
+		// Says where it goes: "Web" didn't, and needed a hidden "personal".
+		label: 'Portfolio',
 	},
 ];
 

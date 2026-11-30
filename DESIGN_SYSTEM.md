@@ -597,7 +597,7 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  │        │ └────────────────────────────────────────────────────────────────────────────────────┘ │   │
  │        │                    Galeed Gutierrez          ← h1 @mixin heading-xl                    │   │
  │        │                    Frontend developer        ← p  @mixin heading-md                    │   │
- │        │          [in LinkedIn]  [X/Twitter]  [GitHub]  [Web]   ← 4-col social row               │   │
+ │        │          [in LinkedIn]  [X/Twitter]  [GitHub]  [Portfolio] ← 4-col social row           │   │
  │        │   BIO   FREELANCE   LAB   OPEN SOURCE   CONTACTO  ← nav (scrolls; sticky)              │   │
  │        │ ─────────────────────────────────────────────── hairline                                │   │
  │        │ 01  Bio                                                                                │   │
@@ -797,7 +797,7 @@ Conventions (§9):
 
 - `<ul class="grid grid-cols-4 gap-2 px-4" role="list">`. Each item is `<a class:list={['flex flex-col items-center justify-center gap-1 min-h-14', styles.link]}>`, with an **icon above a visible label** (GL pattern **[V]**, kept over LK's icon-only row).
 - Module `.link`: `@mixin label` (uppercase 14px, so `LINKEDIN` fits ~85px tiles at 375), `color: var(--text-color-secondary)`, `border-radius: var(--border-radius-05)`.
-- Icons: 20px. **Brand marks come from Simple Icons** (`simple-icons:linkedin`, `simple-icons:x`, `simple-icons:github`) via `astro-icon`, because Lucide has deprecated its brand icons. Use `lucide:globe` for "Web". Icons get `aria-hidden="true"` because the label names the link.
+- Icons: 20px. **Brand marks come from Simple Icons** (`simple-icons:linkedin`, `simple-icons:x`, `simple-icons:github`) via `astro-icon`, because Lucide has deprecated its brand icons. Use `lucide:globe` for "Portfolio" (galeedgutierrez.com; labelled "Web" until 2026-11-30, which didn't say where it went). Icons get `aria-hidden="true"` because the label names the link.
 - External links: `target="_blank" rel="me noopener"` plus `<span class="sr-only">(se abre en una pestaña nueva)</span>`.
 - States: hover → `--text-color-accent`. Focus-visible → global ring. Active → `scale: 0.97`.
 - Content suggestion: rename "Twitter" → "X" only if the profile URL stays `x.com` (it is `x.com/gutierrezgaleed` today **[V]**).
@@ -932,7 +932,7 @@ All buttons: labels never wrap mid-word. Allow two-line labels only on mobile vi
 
 ### 7.14 Bio block
 
-- No lead paragraph (owner's choice, 2026-11-24). galeed.link is a compressed, linktree-style hub: the two columns are the whole bio. Who Galeed is, the studies and the project detail live on galeedgutierrez.com, the Web link in the social row.
+- No lead paragraph (owner's choice, 2026-11-24). galeed.link is a compressed, linktree-style hub: the two columns are the whole bio. Who Galeed is, the studies and the project detail live on galeedgutierrez.com, the Portfolio link in the social row.
 - Spec sheet: `<div class="grid grid-cols-[1fr_1px_1fr] gap-4">` (§5.3) with two `<section>` columns. Each column has an `<h3>` "SOBRE MÍ" / "STACK TECH". The `h3` element default is `@mixin label`, and the module sets `--text-color-tertiary`.
   - The columns are separated by `<div class={styles.rule} aria-hidden="true">`, a 1px track in `--border-color-primary`.
 - _Sobre mí:_ `<ul class="flex flex-col gap-2" role="list">`, items `class="inline-flex gap-2 items-start"` in `@mixin body-md`, each with an 18px Lucide icon in `--text-color-tertiary`, `aria-hidden`. Only what the page doesn't already say: the location is in the system bar and the technology in _Stack tech_, so "Argentina" and "Tecnología" are gone (owner's choice, 2026-11-30). Mapping:
