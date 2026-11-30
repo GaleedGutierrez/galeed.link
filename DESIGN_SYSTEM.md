@@ -598,7 +598,7 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  │        │                    Galeed Gutierrez          ← h1 @mixin heading-xl                    │   │
  │        │                    Frontend developer        ← p  @mixin heading-md                    │   │
  │        │          [in LinkedIn]  [X/Twitter]  [GitHub]  [Web]   ← 4-col social row               │   │
- │        │   BIO   FREELANCE   PROYECTOS   OPEN SOURCE   CONTACTO  ← nav (scrolls; sticky)        │   │
+ │        │   BIO   FREELANCE   LAB   OPEN SOURCE   CONTACTO  ← nav (scrolls; sticky)              │   │
  │        │ ─────────────────────────────────────────────── hairline                                │   │
  │        │ 01  Bio                                                                                │   │
  │        │     SOBRE MÍ            │ STACK TECH                                                   │   │
@@ -607,7 +607,7 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  │        │                       ↕ 32px                                                            │   │
  │        │ 02  Trabajo freelance                                        VER TODO →                │   │
  │        │     [captura] título · meta · descripción · chips   ← tile (§7.9), full width           │   │
- │        │ 03  Side projects   → 2-col bento (featured tile spans 2)                              │   │
+ │        │ 03  Laboratorio     → 2-col bento (featured tile spans 2)                              │   │
  │        │ 04  Open source     → tiles (§7.9), owner/repo in mono                                 │   │
  │        │ 05  Formación       → studies + recent courses (§7.16)                                 │   │
  │        │ 06  Contacto        → lead + ONE primary CTA + secondary                               │   │
@@ -616,7 +616,9 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  └─────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Section IDs (fixes issue 1): `#bio`, `#freelance`, `#proyectos`, `#open-source`, `#formacion`, `#contacto`. Nav labels match the section h2 text. Suggested short nav labels: _Bio · Freelance · Proyectos · Open source · Formación · Contacto_.
+Section IDs (fixes issue 1): `#bio`, `#freelance`, `#laboratorio`, `#open-source`, `#formacion`, `#contacto`. Nav labels match the section h2 text. Short nav labels: _Bio · Freelance · Lab · Open source · Formación · Contacto_.
+
+The side projects section is titled _Laboratorio_ (owner's choice, 2026-11-30): several entries are course projects, and a lab is where things get tried, so practice work doesn't pass for client work.
 
 > Freelance, Side projects, Open source, and Contacto had **no content on the live site** at inspection time. This document specifies their containers and components. The actual entries are content work.
 

@@ -76,7 +76,7 @@ export const GET: APIRoute = async () => {
 				: `- ${toMarkdownText(`${title}: ${[`${details} · proyecto privado`, description].filter(Boolean).join('. ')}`)}`;
 		}),
 		'',
-		'## Side projects recientes',
+		'## Laboratorio: proyectos personales recientes',
 		'',
 		...projects.map(({ title, href, meta, description }) =>
 			link(title, href, [meta, description].filter(Boolean).join('. ')),

@@ -48,9 +48,11 @@ const sections = [
 		isVisible: freelanceTiles.length > 0,
 	},
 	{
-		id: 'proyectos',
-		label: 'Proyectos',
-		title: 'Side projects',
+		// Side projects, course projects included: the lab is where things get
+		// tried, so a practice build doesn't pass for client work.
+		id: 'laboratorio',
+		label: 'Lab',
+		title: 'Laboratorio',
 		isVisible: projectTiles.length > 0,
 	},
 	{
@@ -109,17 +111,17 @@ const section = Object.fromEntries(sections.map((item) => [item.id, item]));
 				<TileList items={freelanceTiles} />
 			</section>
 		)}
-		{section.proyectos && (
+		{section.laboratorio && (
 			<section
-				aria-labelledby="proyectos"
+				aria-labelledby="laboratorio"
 				class="flex flex-col gap-4 px-4"
 			>
 				<SectionHeader
-					{...section.proyectos}
+					{...section.laboratorio}
 					action={{
 						href: PROFILE.portfolioUrl,
 						label: 'Ver todos',
-						srContext: 'Proyectos: ',
+						srContext: 'Laboratorio: ',
 					}}
 				/>
 				<TileList items={projectTiles} />
