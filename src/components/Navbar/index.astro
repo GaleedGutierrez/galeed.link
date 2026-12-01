@@ -11,27 +11,30 @@ interface Props {
 }
 
 const { sections } = Astro.props;
+// The last section (Contacto) stays outside the scrolling list, so the
+// contact path is always one tap away: the six labels never fit the column.
+const scrolling = sections.slice(0, -1);
+const pinned = sections.at(-1);
+const linkClass =
+	'relative inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-3';
 ---
 
 <nav
 	aria-label="Secciones"
-	class:list={['sticky top-0 mt-6', styles['navbar']]}
+	class:list={['sticky top-0 mt-6 flex items-start', styles['navbar']]}
 >
 	<ul
 		class:list={[
-			'flex gap-x-1 overflow-x-auto py-1',
+			'flex min-w-0 flex-1 gap-x-1 overflow-x-auto py-1',
 			styles['navbar__list'],
 		]}
 		data-nav-list
 		role="list"
 	>
-		{sections.map((section) => (
+		{scrolling.map((section) => (
 			<li>
 				<a
-					class:list={[
-						'relative inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-3',
-						styles['navbar__link'],
-					]}
+					class:list={[linkClass, styles['navbar__link']]}
 					data-nav-link
 					href={`#${section.id}`}
 				>
@@ -40,6 +43,22 @@ const { sections } = Astro.props;
 			</li>
 		))}
 	</ul>
+	{/* Top-aligned, with the list's py-1: the labels share a line whether
+	 or not the list shows its thin mouse scrollbar. */}
+	{pinned && (
+		<a
+			class:list={[
+				linkClass,
+				'my-1',
+				styles['navbar__link'],
+				styles['navbar__link--pinned'],
+			]}
+			data-nav-link
+			href={`#${pinned.id}`}
+		>
+			{pinned.label}
+		</a>
+	)}
 </nav>
 <script>
 	// Mark the section in view as current (§7.5) and keep its link visible in
@@ -56,7 +75,8 @@ const { sections } = Astro.props;
 	// scroll padding) counts as hidden: the browser doesn't scroll a focused
 	// link that is still partly visible, so it stayed half-covered (SC 2.4.12).
 	const revealInList = (link: HTMLAnchorElement): void => {
-		if (!list) {
+		// The pinned link is outside the list: it is always visible.
+		if (!list?.contains(link)) {
 			return;
 		}
 

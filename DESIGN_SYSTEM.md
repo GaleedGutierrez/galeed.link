@@ -598,25 +598,27 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  │        │                    Galeed Gutierrez          ← h1 @mixin heading-xl                    │   │
  │        │                    Frontend developer        ← p  @mixin heading-md                    │   │
  │        │          [in LinkedIn]  [X/Twitter]  [GitHub]  [Portfolio] ← 4-col social row           │   │
- │        │   BIO   FREELANCE   LAB   OPEN SOURCE   CONTACTO  ← nav (scrolls; sticky)              │   │
- │        │ ─────────────────────────────────────────────── hairline                                │   │
- │        │ 01  Bio                                                                                │   │
+ │        │   FREELANCE   LAB   OPEN SOURCE ›  │ CONTACTO  ← nav: list scrolls, Contacto pinned    │   │
+ │        │ ─────────────────────────────────────────────── hairline                               │   │
+ │        │ 01  Trabajo freelance                                        VER TODO →                │   │
+ │        │     [captura] título · meta · descripción · chips   ← tile (§7.9), full width          │   │
+ │        │ 02  Laboratorio     → 2-col bento (featured tile spans 2)                              │   │
+ │        │ 03  Open source     → tiles (§7.9), owner/repo in mono                                 │   │
+ │        │ 04  Formación       → studies + featured courses (§7.16)                               │   │
+ │        │                       ↕ 32px                                                           │   │
+ │        │ 05  Bio                                                                                │   │
  │        │     SOBRE MÍ            │ STACK TECH                                                   │   │
  │        │     ◇ Gym               │ [REACT] [ASTRO] [TYPESCRIPT]                                 │   │
  │        │     ◇ Hiking …          │ [TAILWIND CSS] [NODE.JS]                                     │   │
- │        │                       ↕ 32px                                                            │   │
- │        │ 02  Trabajo freelance                                        VER TODO →                │   │
- │        │     [captura] título · meta · descripción · chips   ← tile (§7.9), full width           │   │
- │        │ 03  Laboratorio     → 2-col bento (featured tile spans 2)                              │   │
- │        │ 04  Open source     → tiles (§7.9), owner/repo in mono                                 │   │
- │        │ 05  Formación       → studies + featured courses (§7.16)                               │   │
  │        │ 06  Contacto        → lead + ONE primary CTA + secondary                               │   │
- │        │ ─────────────────────────────────────────────── footer (mono micro, centered)           │   │
+ │        │ ─────────────────────────────────────────────── footer (mono micro, centered)          │   │
  │        └────────────────────────────────────────────────────────────────────────────────────────┘   │
  └─────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Section IDs (fixes issue 1): `#bio`, `#freelance`, `#laboratorio`, `#open-source`, `#formacion`, `#contacto`. Nav labels match the section h2 text. Short nav labels: _Bio · Freelance · Lab · Open source · Formación · Contacto_.
+Section order (owner's choice, 2026-11-30): built work first, so a recruiter on a phone sees a project right under the nav (Trabajo freelance starts at about 600px at 390×844, down from about 860px when Bio led). Bio moves next to Contacto: who he is, then how to reach him. Contacto stays last: the nav pins the last section (§7.5).
+
+Section IDs (fixes issue 1): `#freelance`, `#laboratorio`, `#open-source`, `#formacion`, `#bio`, `#contacto`. Nav labels match the section h2 text. Short nav labels: _Freelance · Lab · Open source · Formación · Bio · Contacto_.
 
 The side projects section is titled _Laboratorio_ (owner's choice, 2026-11-30): several entries are course projects, and a lab is where things get tried, so practice work doesn't pass for client work.
 
@@ -815,6 +817,9 @@ Conventions (§9):
   scrolls. An IntersectionObserver band was dropped because anchor jumps skip
   over it, and short final sections never reach it) → `--text-color-primary` +
   indicator fully shown. Focus-visible → global ring.
+- **Contacto pinned** (owner's choice, 2026-11-30): the six labels need about 597px and the column is 375–478px, so the last link never fit and contact was the hardest action to reach. The last section's link sits outside the list, after it in the same row.
+  - `nav` is `flex items-start` and the list `min-w-0 flex-1`. The pinned link gets the list's `my-1` (the labels share a line with or without the mouse scrollbar), a `--border-025` `border-inline-start` in `--border-color-primary` and a 16px end gutter.
+  - It is a bare `<a>` after the `<ul>`, not a second list. The scroll check treats it like the other links but never scrolls it into view: it is always visible.
 - **One scrolling line, with an affordance** (fixes issue 2 without wrapping; the owner prefers the original scrolling nav, 2026-11-23).
   - `ul.navbar__list`: `overflow-x: auto`, `py-1` so the focus ring isn't clipped, inline padding 16px / 32px matched by `scroll-padding-inline`.
   - A `mask-image` fades both edges over that padding only, so the first and last links are never covered at the scroll ends.
