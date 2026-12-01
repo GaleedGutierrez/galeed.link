@@ -7,12 +7,13 @@ interface Props {
 	items: TileItem[];
 }
 
-// The bento grid (§5.3): the featured tile spans both columns.
+// The bento grid (§5.3): the featured tile spans both columns. Below 40em
+// one column: the featured tile on top, the others as rows (TileCard).
 const { items } = Astro.props;
 ---
 
 <ul
-	class="grid grid-cols-2 gap-3"
+	class="grid grid-cols-1 gap-3 sm:grid-cols-2"
 	role="list"
 >
 	{items.map((item) => (
