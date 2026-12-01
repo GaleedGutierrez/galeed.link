@@ -35,13 +35,6 @@
 	}
 }
 
-/* Contacto, outside the scrolling list: a hairline separates it from the
-   list's faded end, and the gutter matches the page's. */
-.navbar__link--pinned {
-	border-inline-start: var(--border-025) solid var(--border-color-primary);
-	margin-inline-end: var(--spacing-4);
-}
-
 .navbar__link {
 	color: var(--text-color-secondary);
 	transition: color var(--duration-fast) var(--ease-standard);
@@ -81,4 +74,11 @@
 			border-color: Highlight;
 		}
 	}
+}
+
+/* Contacto, outside the scrolling list: a hairline separates it from the
+   list's faded end, and the gutter matches the page's. */
+.navbar__link--pinned {
+	border-inline-start: var(--border-025) solid var(--border-color-primary);
+	margin-inline-end: var(--spacing-4);
 }
