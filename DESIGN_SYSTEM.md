@@ -906,6 +906,7 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
   tile never reacts to hover.
 - Each section's first tile is featured (`col-span-full`). With one project per
   section, freelance and open source show a single full-width tile.
+- Laboratorio lists the three newest side projects (`FEATURED_PROJECTS_COUNT` in `hub.ts`, 2026-11-30, from the critique's distill item): the featured tile and one row of two from `40em`. Five course exercises outweighed the freelance and open-source proof. The open-source tile keeps its screenshot (owner's choice, same day).
 
 ### 7.10 Open source tile
 
