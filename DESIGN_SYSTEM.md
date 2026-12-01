@@ -913,8 +913,8 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
 - The §7.9 tile. Title: `owner/repo` with `.tile-card__heading--code`
   (`font-family: var(--font-mono)`, `font-size: var(--f-body-sm)`,
   `font-weight: var(--fw-medium)`, `overflow-wrap: anywhere`).
-- Description: the pull request title, or the project description when there
-  is no PR. The tile links to the PR, or to the repo.
+- Description: the pull request's plain-language `summary` from shared-assets, else its title, or the project description when there is no PR. The title kept the FOUT acronym, which a client who doesn't code can't read (2026-11-30, from the critique's clarify item). The tile links to the PR, or to the repo.
+- Status chip: what the maintainers decided, not git's verbs: `Aceptado` (merged), `En revisión` (open), `No aceptado` (closed).
 - **Stars/forks only if fetched at build time** (e.g. GitHub API during `astro build`, with a graceful fallback that omits them). Never hardcode numbers that go stale.
 
 ### 7.11 Buttons & CTAs

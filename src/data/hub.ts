@@ -182,9 +182,11 @@ const PR_STATUS: Record<
 	OpenSourceProject['contributions'][number]['status'],
 	Status
 > = {
-	merged: { label: 'Fusionado', tone: 'success' },
-	open: { label: 'Abierto', tone: 'info' },
-	closed: { label: 'Cerrado', tone: 'danger' },
+	// What the maintainers decided, not git's verbs: "Fusionado" (merged)
+	// meant nothing to a client who doesn't code.
+	merged: { label: 'Aceptado', tone: 'success' },
+	open: { label: 'En revisión', tone: 'info' },
+	closed: { label: 'No aceptado', tone: 'danger' },
 };
 
 export const getRepoTiles = async (): Promise<RepoItem[]> => {
@@ -215,9 +217,13 @@ export const getRepoTiles = async (): Promise<RepoItem[]> => {
 						project.screenshot,
 						project.title,
 					)),
-					// The pull request title; a repo without one has its own description.
+					// The plain-language summary of the pull request, else its title
+					// (which may carry acronyms like FOUT); a repo without one has
+					// its own description.
 					description: toPlainText(
-						contribution?.title ?? project.description,
+						contribution?.summary ??
+							contribution?.title ??
+							project.description,
 					),
 					chips: [
 						language,
