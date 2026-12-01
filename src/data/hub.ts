@@ -56,7 +56,10 @@ export const SOCIAL_LINKS: SocialLink[] = [
 	},
 ];
 
-const FEATURED_PROJECTS_COUNT = 5;
+// Laboratorio shows the newest three: the featured tile plus one row of two
+// from 40em, so no tile sits alone. Every entry is course work, and five of
+// them outweighed the freelance and open-source proof above and below.
+const FEATURED_PROJECTS_COUNT = 3;
 // Width of the screenshot each project's JSON-LD node links to.
 const SCHEMA_IMAGE_WIDTH = 1280;
 // Joins the parts of a tile's meta line. The no-break space keeps each dot
