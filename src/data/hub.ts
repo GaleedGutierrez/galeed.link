@@ -59,6 +59,9 @@ export const SOCIAL_LINKS: SocialLink[] = [
 const FEATURED_PROJECTS_COUNT = 5;
 // Width of the screenshot each project's JSON-LD node links to.
 const SCHEMA_IMAGE_WIDTH = 1280;
+// Joins the parts of a tile's meta line. The no-break space keeps each dot
+// with the part before it, so a wrapped line never starts with "· 2024".
+const META_SEPARATOR = '\u{A0}· ';
 
 const yearRange = (start: Date, end?: Date): string => {
 	const years = [start, end ?? start].map((date) => date.getFullYear());
@@ -123,7 +126,10 @@ export const getFreelanceTiles = async (): Promise<TileItem[]> =>
 			// Private work has no public URL: the tile is a static block.
 			href: project.isPrivate ? undefined : toSafeUrl(project.demoUrl),
 			...(await loadScreenshot(project.screenshot, project.title)),
-			meta: `${yearRange(project.startDate, project.endDate)} · ${project.scope.myRole}`,
+			meta: [
+				yearRange(project.startDate, project.endDate),
+				project.scope.myRole,
+			].join(META_SEPARATOR),
 			description: toPlainText(project.description),
 			status: FREELANCE_STATUS[project.status],
 			chips: project.isPrivate ? ['Privado'] : undefined,
@@ -159,7 +165,7 @@ export const getProjectTiles = async (): Promise<ProjectTile[]> => {
 				title: project.title,
 				href,
 				...(await loadScreenshot(project.screenshot, project.title)),
-				meta: `${technologies.join(' · ')} · ${year}`,
+				meta: [...technologies, year].join(META_SEPARATOR),
 				description: toPlainText(project.description),
 				featured: index === 0,
 				technologies,

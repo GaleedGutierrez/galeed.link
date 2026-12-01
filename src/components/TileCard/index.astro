@@ -12,24 +12,31 @@ interface Props {
 }
 
 const { item } = Astro.props;
-// The column caps the cards before the 40em breakpoint, so the mobile
-// values are capped too: without min(), a 480–639px viewport asked for
-// a wider file than the card ever shows.
+// The column caps the featured card before the 40em breakpoint, so its
+// mobile value is capped too: without min(), a 480–639px viewport asked for
+// a wider file than the card ever shows. Below 40em the other tiles are rows
+// with a 120px thumbnail.
 const sizes = item.featured
 	? '(min-width: 40em) 448px, min(calc(100vw - 32px), 448px)'
-	: '(min-width: 40em) 218px, min(calc(50vw - 22px), 218px)';
+	: '(min-width: 40em) 218px, 120px';
+// Below 40em the other tiles are rows: the thumbnail beside the text, which
+// takes the next four cells (heading, meta, description, chips).
+const layout = item.featured
+	? 'flex flex-col gap-2'
+	: 'grid grid-cols-[7.5rem_minmax(0,1fr)] content-start gap-x-3 gap-y-2 sm:flex sm:flex-col sm:gap-2';
 const hasChips = Boolean(item.status ?? item.chips?.length);
 ---
 
 <!-- Stretched link: only the title is the link (its name is the title, not
  every paragraph), and its ::after spreads the hit area over the card.
  Private work has no URL: a static tile, with no hover. -->
-<article class:list={['flex flex-col gap-2', styles['tile-card']]}>
+<article class:list={[layout, styles['tile-card']]}>
 	<figure
 		class:list={[
 			// 16:9 for every tile: the shared-assets screenshots are 16:10, so
 			// object-top crops only their bottom strip. A square crop zoomed them in.
 			'relative aspect-video overflow-hidden',
+			!item.featured && 'row-span-4',
 			styles['tile-card__media'],
 		]}
 	>

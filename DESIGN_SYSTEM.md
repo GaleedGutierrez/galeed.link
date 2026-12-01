@@ -602,7 +602,7 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  │        │ ─────────────────────────────────────────────── hairline                               │   │
  │        │ 01  Trabajo freelance                                        VER TODO →                │   │
  │        │     [captura] título · meta · descripción · chips   ← tile (§7.9), full width          │   │
- │        │ 02  Laboratorio     → 2-col bento (featured tile spans 2)                              │   │
+ │        │ 02  Laboratorio     → featured + rows; 2-col bento from 40em                           │   │
  │        │ 03  Open source     → tiles (§7.9), owner/repo in mono                                 │   │
  │        │ 04  Formación       → studies + featured courses (§7.16)                               │   │
  │        │                       ↕ 32px                                                           │   │
@@ -632,7 +632,7 @@ The side projects section is titled _Laboratorio_ (owner's choice, 2026-11-30): 
 | Inner gutter | `--spacing-gutter` 16px left/right for all content below the portrait |
 | Section | `display: flex; flex-direction: column; gap: var(--spacing-stack)` + `scroll-margin-top: calc(var(--height-nav) + var(--spacing-4))` |
 | Between sections | `var(--spacing-section)` (32px), with a hairline `border-top` on each section header except the first |
-| Bento grid | `grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3)`. Freelance, Side projects and Open source all use it. `.is-featured` → `grid-column: 1 / -1` with a 16:9 media ratio. Below 360px container width → 1 column |
+| Bento grid | `grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3)`. Freelance, Side projects and Open source all use it. `.is-featured` → `grid-column: 1 / -1` with a 16:9 media ratio. Below `40em`: one column, the featured tile on top and the others as rows (§7.9). Owner's choice, 2026-11-30: at 390px the 2-col tiles were 173px wide, with the year alone on a second meta line and descriptions clamped mid-word; the rows keep the section's height (~980px) |
 | Bio spec sheet | `grid-template-columns: 1fr 1px 1fr; gap: var(--spacing-4)`. The middle track is the 1px rule. Below 360px → single column, with a horizontal hairline replacing the vertical rule |
 
 ### 5.4 Breakpoints
@@ -871,7 +871,8 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
 
 ### 7.9 Project / bento card (Freelance, Side projects, Open source)
 
-- Grid: §5.3. The card is an `<article class:list={['flex flex-col gap-2', styles['tile-card']]}>` (`position: relative`), with `--border-radius-1` and `--text-color-primary`. There is no border around the whole tile, following LK's open style **[V]**.
+- Grid: §5.3. The featured card is an `<article class:list={['flex flex-col gap-2', styles['tile-card']]}>` (`position: relative`), with `--border-radius-1` and `--text-color-primary`. There is no border around the whole tile, following LK's open style **[V]**.
+- Rows below `40em` (2026-11-30): a non-featured card is a grid, `grid-cols-[7.5rem_minmax(0,1fr)] content-start gap-x-3 gap-y-2`, back to `sm:flex sm:flex-col sm:gap-2` from `40em`. The figure takes `row-span-4`, so the heading, meta, description and chips fill the text column with no wrapper. The picture's `sizes` is `120px` below `40em`.
 - Stretched link (2026-11-30): only the title is the `<a>`, so its accessible name is the title plus "(se abre en una pestaña nueva)", not every paragraph of the card (a whole-card link failed SC 2.5.3 once named with `aria-labelledby`). Its `::after` (`position: absolute; inset: 0`) spreads the hit area over the card. Trade-off: the description text can't be selected on linked tiles.
 - Media: `<Picture>` in a
   `<figure class:list={['relative overflow-hidden aspect-video', styles.media]}>`
@@ -885,7 +886,7 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
   `--border-color-primary`, and `--background-color-tertiary`. Images use
   `loading="lazy"` and explicit dimensions (CLS < 0.1).
   - Hover: `img { scale: 1.03 }` over 300ms (BM uses 1.05 **[V]**; reduced here to stay subtle).
-- Title: `@mixin body-md var(--fw-bold)` (LK uses 18/500 **[V]**). Meta: `@mixin micro`, `--text-color-tertiary` (stack · year).
+- Title: `@mixin body-md var(--fw-bold)` (LK uses 18/500 **[V]**). Meta: `@mixin micro`, `--text-color-tertiary` (stack · year). The parts are joined with a no-break space before each dot (`META_SEPARATOR` in `hub.ts`), so a wrapped line never starts with "·".
 - Description (optional): `@mixin body-sm`, `--text-color-secondary`, `line-clamp-3`. The full text lives on the project page, so the clamp is acceptable.
 - Focus-visible: the global ring on the title `<a>` only. The card gets no second ring.
 - Missing image: a `--background-color-tertiary` block with the project initial in `@mixin heading-xl` and `--text-color-tertiary`. Never collapse the tile height.
