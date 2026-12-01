@@ -152,7 +152,7 @@ Issues verified during inspection:
 | Shell | single centered column, grayscale portrait with fade, full-bleed on mobile | width 448 → **480px** to fit a 2-col bento. Radius 16 → **8px** ("machined"). Shell gets a hairline border, so the edge stays visible in dark mode (fixes issue 4) |
 | Hero | name, role, social row with **visible labels** (better than Linkd's icon-only row) | role becomes `<p>`. New slim **system bar** above the photo with mono metadata, theme toggle, and HL2's 2px orange underline rule |
 | Nav | same five destinations | IDs fixed to match labels, uppercase DIN-style labels, **one scrolling line with faded edges** (owner's choice, 2026-11-23), BM accent underline indicator, sticky at every width (owner's choice, 2026-11-23) |
-| Bio | two-column "Sobre mí / Stack tech" with **1px vertical rule** (HL2 uses the same footer-column rule) | emoji → SVG icons and mono tech chips. No lead paragraph: the long-form about lives on galeedgutierrez.com (§7.14) |
+| Bio | two-column "Sobre mí / Stack tech" with **1px vertical rule** (HL2 uses the same footer-column rule) | emoji → SVG icons and mono tech chips. "Stack tech" → "Stack" and "Hiking" → "Trekking", the word used in Argentina (owner's choice, 2026-12-01). No lead paragraph: the long-form about lives on galeedgutierrez.com (§7.14) |
 | New sections | — | Freelance, Side projects and Open source (tiles with screenshots, §7.9), Contacto (one primary CTA), all built from Linkd's 56px card / 16px gap / 32px section rhythm |
 | Color | light + dark | slate/blue-black → bone `#ede6d8` / charcoal `#1c1c1c` + HEV orange, authored in `oklch()`, **WCAG AAA** text contrast. Manual toggle with System default |
 | Type | — | Manrope → **Barlow** (Black Mesa's own served face, DIN-like) + **JetBrains Mono** for metadata |
@@ -607,9 +607,9 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  │        │ 04  Formación       → studies + featured courses (§7.16)                               │   │
  │        │                       ↕ 32px                                                           │   │
  │        │ 05  Bio                                                                                │   │
- │        │     SOBRE MÍ            │ STACK TECH                                                   │   │
+ │        │     SOBRE MÍ            │ STACK                                                        │   │
  │        │     ◇ Gym               │ [REACT] [ASTRO] [TYPESCRIPT]                                 │   │
- │        │     ◇ Hiking …          │ [TAILWIND CSS] [NODE.JS]                                     │   │
+ │        │     ◇ Trekking …        │ [TAILWIND CSS] [NODE.JS]                                     │   │
  │        │ 06  Contacto        → lead + ONE primary CTA + secondary                               │   │
  │        │ ─────────────────────────────────────────────── footer (mono micro, centered)          │   │
  │        └────────────────────────────────────────────────────────────────────────────────────────┘   │
@@ -955,15 +955,15 @@ All buttons: labels never wrap mid-word. Allow two-line labels only on mobile vi
 ### 7.14 Bio block
 
 - No lead paragraph (owner's choice, 2026-11-24). galeed.link is a compressed, linktree-style hub: the two columns are the whole bio. Who Galeed is, the studies and the project detail live on galeedgutierrez.com, the Portfolio link in the social row.
-- Spec sheet: `<div class="grid grid-cols-[1fr_1px_1fr] gap-4">` (§5.3) with two `<section>` columns. Each column has an `<h3>` "SOBRE MÍ" / "STACK TECH". The `h3` element default is `@mixin label`, and the module sets `--text-color-tertiary`.
+- Spec sheet: `<div class="grid grid-cols-[1fr_1px_1fr] gap-4">` (§5.3) with two `<section>` columns. Each column has an `<h3>` "SOBRE MÍ" / "STACK". The `h3` element default is `@mixin label`, and the module sets `--text-color-tertiary`.
   - The columns are separated by `<div class={styles.rule} aria-hidden="true">`, a 1px track in `--border-color-primary`.
-- _Sobre mí:_ `<ul class="flex flex-col gap-2" role="list">`, items `class="inline-flex gap-2 items-start"` in `@mixin body-md`, each with an 18px Lucide icon in `--text-color-tertiary`, `aria-hidden`. Only what the page doesn't already say: the location is in the system bar and the technology in _Stack tech_, so "Argentina" and "Tecnología" are gone (owner's choice, 2026-11-30). Mapping:
+- _Sobre mí:_ `<ul class="flex flex-col gap-2" role="list">`, items `class="inline-flex gap-2 items-start"` in `@mixin body-md`, each with an 18px Lucide icon in `--text-color-tertiary`, `aria-hidden`. Only what the page doesn't already say: the location is in the system bar and the technology in _Stack_, so "Argentina" and "Tecnología" are gone (owner's choice, 2026-11-30). Mapping:
   - Gym → `lucide:dumbbell`
-  - Hiking → `lucide:mountain`
+  - Trekking → `lucide:mountain` (was "Hiking": Argentina says trekking; owner's choice, 2026-12-01)
   - Juegos de mesa → `lucide:dices`
   - Mate → `lucide:leaf`
   - Café → `lucide:coffee`
-- _Stack tech:_ a chip collection (§7.7). "Frontend Developer" moves out of the list (it is already the role line). This also removes the awkward mobile wrap (issue 7).
+- _Stack_ (was "Stack tech", English word order; owner's choice, 2026-12-01): a chip collection (§7.7). "Frontend Developer" moves out of the list (it is already the role line). This also removes the awkward mobile wrap (issue 7).
 
 ### 7.15 404 page
 
