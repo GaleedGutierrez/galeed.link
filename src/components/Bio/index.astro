@@ -5,10 +5,10 @@ import { Icon } from 'astro-icon/components';
 import styles from './styles.module.css';
 
 // Only what the page doesn't already say: the system bar carries the location
-// and the Stack tech column the technology.
+// and the Stack column the technology.
 const ABOUT = [
 	{ icon: 'lucide:dumbbell', label: 'Gym' },
-	{ icon: 'lucide:mountain', label: 'Hiking' },
+	{ icon: 'lucide:mountain', label: 'Trekking' },
 	{ icon: 'lucide:dices', label: 'Juegos de mesa' },
 	{ icon: 'lucide:leaf', label: 'Mate' },
 	{ icon: 'lucide:coffee', label: 'Café' },
@@ -53,7 +53,7 @@ const STACK = [
 		class={styles['bio__rule']}
 	></div>
 	<section class="flex flex-col gap-3">
-		<h3 class={styles['bio__heading']}>Stack tech</h3>
+		<h3 class={styles['bio__heading']}>Stack</h3>
 		<ul
 			class="flex flex-wrap gap-2"
 			role="list"

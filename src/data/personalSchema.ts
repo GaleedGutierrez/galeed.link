@@ -49,7 +49,7 @@ export const personalSchema = {
 		'@type': 'Occupation' as const,
 		name: 'Desarrollador frontend',
 		description:
-			'Especializado en interfaces frontend modernas usando herramientas del ecosistema JavaScript.',
+			'Interfaces web con React, Astro y TypeScript, con foco en accesibilidad y rendimiento.',
 		occupationLocation: {
 			'@type': 'Country' as const,
 			name: 'Argentina',
@@ -59,7 +59,7 @@ export const personalSchema = {
 			'Testing con Vitest y Playwright',
 			'Maquetación con Astro y Tailwind',
 			'Control de versiones con Git',
-			'Transformación de ideas en productos reales',
+			'Accesibilidad y rendimiento web',
 		],
 	},
 };
