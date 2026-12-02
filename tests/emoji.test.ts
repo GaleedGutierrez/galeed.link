@@ -4,9 +4,15 @@ import { splitEmoji } from '@/utils/emoji';
 
 describe('splitEmoji', () => {
 	it('puts each emoji at an odd index', () => {
-		expect(splitEmoji('Hice accesible 🚀 el portafolio. 🌐')).toStrictEqual(
-			['Hice accesible ', '🚀', ' el portafolio. ', '🌐', ''],
-		);
+		expect(
+			splitEmoji('Landing page de Apeperia 🚀, una startup. 🌐'),
+		).toStrictEqual([
+			'Landing page de Apeperia ',
+			'🚀',
+			', una startup. ',
+			'🌐',
+			'',
+		]);
 	});
 
 	it('keeps joined and variation-selector emoji whole', () => {
