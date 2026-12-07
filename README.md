@@ -150,6 +150,6 @@ MIT — see [LICENSE](LICENSE) for details.
 
 Galeed Gutierrez
 
-- Email: <galeedeveloper@gmail.com>
+- Email: <galeedgutierrez@hotmail.com>
 - Site: [galeedgutierrez.com](https://galeedgutierrez.com/)
 - GitHub: [@GaleedGutierrez](https://github.com/GaleedGutierrez)

@@ -31,7 +31,7 @@ export const PROFILE = {
 	// The system bar shows the country code, expanded in an <abbr> (SC 3.1.4).
 	location: { region: 'Jujuy', country: 'Argentina', countryCode: 'AR' },
 	isAvailable: true as boolean, // toggles the system bar and llms.txt
-	email: 'galeedeveloper@gmail.com',
+	email: 'galeedgutierrez@hotmail.com',
 	portfolioUrl: personalSchema.socialLinks.personalWebsite,
 	platziUrl: personalSchema.socialLinks.platzi,
 } as const;
