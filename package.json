@@ -24,7 +24,7 @@
 	],
 	"homepage": "https://github.com/GaleedGutierrez/galeed.link#readme",
 	"license": "MIT",
-	"author": "Galeed Gutierrez <galeedeveloper@gmail.com> (https://galeedgutierrez.com/)",
+	"author": "Galeed Gutierrez <galeedgutierrez@hotmail.com> (https://galeedgutierrez.com/)",
 	"scripts": {
 		"dev": "astro dev",
 		"build": "galeed-git-history && astro build",

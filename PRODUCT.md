@@ -56,7 +56,7 @@ judging a frontend developer is judging this page.
 
 - Name spelled "Galeed Gutierrez" (alternates: Galeed, Galeed Gutiérrez).
 - Role: frontend developer, based in Jujuy, Argentina.
-- Public contact email: `galeedeveloper@gmail.com`.
+- Public contact email: `galeedgutierrez@hotmail.com`.
 - `DESIGN_SYSTEM.md` is the binding visual authority for this project.
 
 ## Evidence on Hand
