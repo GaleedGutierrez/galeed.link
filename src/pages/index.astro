@@ -38,11 +38,11 @@ const works = buildWorksSchema({
 	repos: repoTiles,
 });
 
-// A section without content is left out of the page and the nav. Built
-// work comes first: a recruiter on a phone sees a project right under the
-// nav, and Bio sits next to Contacto ("who he is, then write to him").
-// Contacto stays last: the nav pins the last section.
+// A section without content is left out of the page and the nav. Bio comes
+// first, at the owner's request: who he is, then what he built. Contacto
+// stays last: the nav pins the last section.
 const sections = [
+	{ id: 'bio', label: 'Bio', title: 'Bio', isVisible: true },
 	{
 		id: 'freelance',
 		label: 'Freelance',
@@ -69,7 +69,6 @@ const sections = [
 		title: 'Formación',
 		isVisible: studies.length > 0 || courses.featured.length > 0,
 	},
-	{ id: 'bio', label: 'Bio', title: 'Bio', isVisible: true },
 	{ id: 'contacto', label: 'Contacto', title: 'Contacto', isVisible: true },
 ]
 	.filter((section) => section.isVisible)
@@ -96,6 +95,15 @@ const section = Object.fromEntries(sections.map((item) => [item.id, item]));
 		class="mt-6 flex flex-col gap-8"
 		id="main"
 	>
+		{section.bio && (
+			<section
+				aria-labelledby="bio"
+				class="flex flex-col gap-4 px-4"
+			>
+				<SectionHeader {...section.bio} />
+				<Bio />
+			</section>
+		)}
 		{section.freelance && (
 			<section
 				aria-labelledby="freelance"
@@ -140,15 +148,6 @@ const section = Object.fromEntries(sections.map((item) => [item.id, item]));
 					courses={courses}
 					studies={studies}
 				/>
-			</section>
-		)}
-		{section.bio && (
-			<section
-				aria-labelledby="bio"
-				class="flex flex-col gap-4 px-4"
-			>
-				<SectionHeader {...section.bio} />
-				<Bio />
 			</section>
 		)}
 		{section.contacto && (
