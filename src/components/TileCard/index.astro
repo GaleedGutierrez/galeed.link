@@ -34,8 +34,8 @@ const hasChips = Boolean(item.status ?? item.chips?.length);
 <article class:list={[layout, styles['tile-card']]}>
 	<figure
 		class:list={[
-			// 16:9 for every tile: the shared-assets screenshots are 16:10, so
-			// object-top crops only their bottom strip. A square crop zoomed them in.
+			// 16:9 for every tile, like the shared-assets screenshots, so none
+			// is cropped. A square crop zoomed them in.
 			'relative aspect-video overflow-hidden',
 			!item.featured && 'row-span-4',
 			styles['tile-card__media'],
