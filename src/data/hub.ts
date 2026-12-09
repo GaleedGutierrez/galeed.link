@@ -32,6 +32,7 @@ export const PROFILE = {
 	location: { region: 'Jujuy', country: 'Argentina', countryCode: 'AR' },
 	isAvailable: true as boolean, // toggles the system bar and llms.txt
 	email: 'galeedgutierrez@hotmail.com',
+	projectsUrl: `${personalSchema.socialLinks.personalWebsite}/proyectos/`,
 	portfolioUrl: personalSchema.socialLinks.personalWebsite,
 	platziUrl: personalSchema.socialLinks.platzi,
 } as const;

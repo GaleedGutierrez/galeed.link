@@ -120,7 +120,7 @@ export const GET: APIRoute = async () => {
 		// context.
 		'## Optional',
 		'',
-		link('Todos los proyectos', PROFILE.portfolioUrl),
+		link('Todos los proyectos', PROFILE.projectsUrl),
 		link('Certificados de Platzi', PROFILE.platziUrl),
 		'',
 	];
