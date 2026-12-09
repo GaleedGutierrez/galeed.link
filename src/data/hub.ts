@@ -126,8 +126,11 @@ export const getFreelanceTiles = async (): Promise<TileItem[]> =>
 	Promise.all(
 		freelanceProjects.map(async (project, index): Promise<TileItem> => ({
 			title: project.title,
-			// Private work has no public URL: the tile is a static block.
-			href: project.isPrivate ? undefined : toSafeUrl(project.demoUrl),
+			// Private work has no demo: it links its case page on the portfolio,
+			// and stays a static block when it has none.
+			href:
+				(project.isPrivate ? undefined : toSafeUrl(project.demoUrl)) ??
+				toSafeUrl(project.caseStudyUrl),
 			...(await loadScreenshot(project.screenshot, project.title)),
 			meta: [
 				yearRange(project.startDate, project.endDate),

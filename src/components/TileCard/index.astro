@@ -30,7 +30,8 @@ const hasChips = Boolean(item.status ?? item.chips?.length);
 
 <!-- Stretched link: only the title is the link (its name is the title, not
  every paragraph), and its ::after spreads the hit area over the card.
- Private work has no URL: a static tile, with no hover. -->
+ A tile without a URL (private work with no case page) is static, with no
+ hover. -->
 <article class:list={[layout, styles['tile-card']]}>
 	<figure
 		class:list={[

@@ -901,7 +901,7 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
 - Hover runs on the card through
   `.tile-card:has(.tile-card__title:any-link:hover)` (image zoom, arrow) and
   `.tile-card__title:any-link:hover` (title color and underline).
-- Private work (no `href`): the title is a `<span>`, with no arrow, no new-tab
+- Private work links its case page on galeedgutierrez.com (shared-assets' `caseStudyUrl`, 2026-12-09); it keeps the `Privado` chip. A tile with no `href` (private work without a case page): the title is a `<span>`, with no arrow, no new-tab
   text and no `::after`. Every hover selector needs `:any-link`, so the static
   tile never reacts to hover.
 - Each section's first tile is featured (`col-span-full`). With one project per
