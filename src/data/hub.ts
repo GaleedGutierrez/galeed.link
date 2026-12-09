@@ -8,6 +8,7 @@ import {
 	openSourceProjects,
 	type PersonalProject,
 	personalProjects,
+	technologies,
 } from '@galeedgutierrez/shared-assets';
 import { getImage } from 'astro:assets';
 
@@ -35,6 +36,15 @@ export const PROFILE = {
 	portfolioUrl: personalSchema.socialLinks.personalWebsite,
 	platziUrl: personalSchema.socialLinks.platzi,
 } as const;
+
+/**
+ * Every technology in shared-assets, for the JSON-LD `knowsAbout` and
+ * /llms.txt. galeedgutierrez.com lists the same set, so both sites describe
+ * one entity.
+ */
+export const TECHNOLOGY_NAMES = Object.values(technologies).map(
+	({ name }) => name,
+);
 
 export const SOCIAL_LINKS: SocialLink[] = [
 	{

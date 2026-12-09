@@ -153,10 +153,12 @@ docs are English.
 - `src/data/hub.ts`: the only place that reads `@galeedgutierrez/shared-assets`.
   It maps projects to card models, studies and certificates to the Formación
   models (`getStudies`, `getCourses`), and holds `PROFILE` (location,
-  availability, email) and `SOCIAL_LINKS`. `STUDY_DETAILS` adds what
-  shared-assets lacks: each degree's article in prose and the acronym (UNJu).
-  Project content changes belong in shared-assets
-  (`D:\Yo\proyectos-personales\shared-assets`), not here.
+  availability, email), `SOCIAL_LINKS` and `TECHNOLOGY_NAMES` (the JSON-LD
+  `knowsAbout` and the llms.txt technologies: every shared-assets technology, as
+  on galeedgutierrez.com). `STUDY_DETAILS` adds what shared-assets lacks: each
+  degree's article in prose and the acronym (UNJu). Project content changes
+  belong in shared-assets (`D:\Yo\proyectos-personales\shared-assets`), not
+  here.
 - `src/types/designTokens.ts`: token lists and card models.
   `src/scripts/theme.ts`: theme logic. `tests/`: Vitest (token invariants from
   §9.9).
