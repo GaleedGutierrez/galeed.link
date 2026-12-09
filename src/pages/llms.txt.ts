@@ -8,6 +8,7 @@ import {
 	getStudies,
 	PROFILE,
 	SOCIAL_LINKS,
+	TECHNOLOGY_NAMES,
 } from '@/data/hub';
 import { personalSchema, SITE_URL } from '@/data/personalSchema';
 import { markdownLink as link, toMarkdownText } from '@/utils/markdown';
@@ -51,7 +52,7 @@ export const GET: APIRoute = async () => {
 		'',
 		intro,
 		'',
-		`Tecnologías: ${personalSchema.skills.join(', ')}.`,
+		`Tecnologías: ${TECHNOLOGY_NAMES.join(', ')}.`,
 		'',
 		'## Perfil y contacto',
 		'',

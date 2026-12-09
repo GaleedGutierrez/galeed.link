@@ -21,19 +21,6 @@ export const personalSchema = {
 		addressRegion: 'Jujuy',
 		addressCountry: 'AR',
 	},
-	skills: [
-		'HTML',
-		'CSS',
-		'Tailwind CSS',
-		'JavaScript',
-		'TypeScript',
-		'React',
-		'Astro',
-		'Vitest',
-		'Playwright',
-		'Node.js',
-		'Accesibilidad web',
-	],
 	// galeed.dev is owned but has no content yet: add it to sameAs once it
 	// is published, not before (an empty site weakens the identity match).
 	socialLinks: {

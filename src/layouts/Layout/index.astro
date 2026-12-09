@@ -14,6 +14,7 @@ import { SEO } from 'astro-seo';
 import { Schema } from 'astro-seo-schema';
 
 import type { EducationSchema } from '@/data/educationSchema';
+import { TECHNOLOGY_NAMES } from '@/data/hub';
 import {
 	PERSON_ID,
 	personalSchema,
@@ -266,7 +267,7 @@ const dateModified = getLastModified().toISOString();
 								sameAs: Object.values(
 									personalSchema.socialLinks,
 								),
-								knowsAbout: personalSchema.skills,
+								knowsAbout: TECHNOLOGY_NAMES,
 								knowsLanguage: 'es',
 								...education,
 								hasOccupation: personalSchema.jobProfile,
