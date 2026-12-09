@@ -901,7 +901,7 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
 - Hover runs on the card through
   `.tile-card:has(.tile-card__title:any-link:hover)` (image zoom, arrow) and
   `.tile-card__title:any-link:hover` (title color and underline).
-- Private work (no `href`): the title is a `<span>`, with no arrow, no new-tab
+- Private work links its case page on galeedgutierrez.com (shared-assets' `caseStudyUrl`, 2026-12-09); it keeps the `Privado` chip. A tile with no `href` (private work without a case page): the title is a `<span>`, with no arrow, no new-tab
   text and no `::after`. Every hover selector needs `:any-link`, so the static
   tile never reacts to hover.
 - Each section's first tile is featured (`col-span-full`). With one project per
@@ -914,7 +914,7 @@ chose it over a thumbnail inside the link card, which shrank the screenshot.
   (`font-family: var(--font-mono)`, `font-size: var(--f-body-sm)`,
   `font-weight: var(--fw-medium)`, `overflow-wrap: anywhere`).
 - Description: the pull request's plain-language `summary` from shared-assets, else its title, or the project description when there is no PR. The title kept the FOUT acronym, which a client who doesn't code can't read (2026-11-30, from the critique's clarify item). The tile links to the PR, or to the repo.
-- Status chip: what the maintainers decided, not git's verbs: `Aceptado` (merged), `En revisión` (open), `No aceptado` (closed).
+- Only merged pull requests, as on galeedgutierrez.com: each tile shows the repo's first merged one, or the bare repo when none was merged (2026-12-09). Status chip: `Aceptado`, what the maintainers decided rather than git's verb.
 - **Stars/forks only if fetched at build time** (e.g. GitHub API during `astro build`, with a graceful fallback that omits them). Never hardcode numbers that go stale.
 
 ### 7.11 Buttons & CTAs

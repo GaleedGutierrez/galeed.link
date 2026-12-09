@@ -5,7 +5,6 @@ import {
 	education,
 	type FreelanceProject,
 	freelanceProjects,
-	type OpenSourceProject,
 	openSourceProjects,
 	type PersonalProject,
 	personalProjects,
@@ -32,6 +31,7 @@ export const PROFILE = {
 	location: { region: 'Jujuy', country: 'Argentina', countryCode: 'AR' },
 	isAvailable: true as boolean, // toggles the system bar and llms.txt
 	email: 'galeedgutierrez@hotmail.com',
+	projectsUrl: `${personalSchema.socialLinks.personalWebsite}/proyectos/`,
 	portfolioUrl: personalSchema.socialLinks.personalWebsite,
 	platziUrl: personalSchema.socialLinks.platzi,
 } as const;
@@ -126,8 +126,11 @@ export const getFreelanceTiles = async (): Promise<TileItem[]> =>
 	Promise.all(
 		freelanceProjects.map(async (project, index): Promise<TileItem> => ({
 			title: project.title,
-			// Private work has no public URL: the tile is a static block.
-			href: project.isPrivate ? undefined : toSafeUrl(project.demoUrl),
+			// Private work has no demo: it links its case page on the portfolio,
+			// and stays a static block when it has none.
+			href:
+				(project.isPrivate ? undefined : toSafeUrl(project.demoUrl)) ??
+				toSafeUrl(project.caseStudyUrl),
 			...(await loadScreenshot(project.screenshot, project.title)),
 			meta: [
 				yearRange(project.startDate, project.endDate),
@@ -178,20 +181,17 @@ export const getProjectTiles = async (): Promise<ProjectTile[]> => {
 	);
 };
 
-const PR_STATUS: Record<
-	OpenSourceProject['contributions'][number]['status'],
-	Status
-> = {
-	// What the maintainers decided, not git's verbs: "Fusionado" (merged)
-	// meant nothing to a client who doesn't code.
-	merged: { label: 'Aceptado', tone: 'success' },
-	open: { label: 'En revisión', tone: 'info' },
-	closed: { label: 'No aceptado', tone: 'danger' },
-};
+// What the maintainers decided, not git's verb: "Fusionado" (merged) meant
+// nothing to a client who doesn't code.
+const MERGED_STATUS: Status = { label: 'Aceptado', tone: 'success' };
 
 export const getRepoTiles = async (): Promise<RepoItem[]> => {
 	const repos = openSourceProjects.flatMap((project) => {
-		const contribution = project.contributions.at(0);
+		// Only merged work, as on the portfolio: an open or rejected pull
+		// request proves nothing yet.
+		const contribution = project.contributions.find(
+			({ status }) => status === 'merged',
+		);
 		const href =
 			toSafeUrl(contribution?.url) ?? toSafeUrl(project.repository.url);
 
@@ -237,9 +237,7 @@ export const getRepoTiles = async (): Promise<RepoItem[]> => {
 								]
 							: []),
 					],
-					status: contribution
-						? PR_STATUS[contribution.status]
-						: undefined,
+					status: contribution ? MERGED_STATUS : undefined,
 					featured: index === 0,
 					repositoryUrl: toSafeUrl(url),
 					language,
