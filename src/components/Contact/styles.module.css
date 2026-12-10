@@ -19,17 +19,36 @@
 	}
 }
 
-/* Copy icon at rest, check after a copy: not color alone (§10). */
+.contact__copy-icons {
+	display: grid;
+	flex-shrink: 0;
+
+	& > * {
+		grid-area: 1 / 1;
+	}
+}
+
+/* Copy icon at rest, check after a copy: not color alone (§10). The hidden
+   one shrinks and fades out (§8.2); under `reduce` the swap is instant. */
 .contact__copy-icon {
 	&[data-icon="check"] {
-		display: none;
+		scale: 0.5;
+		opacity: 0;
 	}
 
 	.contact__copy[data-copied] &[data-icon="copy"] {
-		display: none;
+		scale: 0.5;
+		opacity: 0;
 	}
 
 	.contact__copy[data-copied] &[data-icon="check"] {
-		display: block;
+		scale: 1;
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			opacity var(--duration-base) var(--ease-out),
+			scale var(--duration-base) var(--ease-out);
 	}
 }

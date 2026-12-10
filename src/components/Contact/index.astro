@@ -32,20 +32,23 @@ const linkedin = SOCIAL_LINKS.find((link) => link.label === 'LinkedIn');
 			hidden
 			type="button"
 		>
-			<Icon
-				aria-hidden="true"
-				class={styles['contact__copy-icon']}
-				data-icon="copy"
-				name="lucide:copy"
-				size={16}
-			/>
-			<Icon
-				aria-hidden="true"
-				class={styles['contact__copy-icon']}
-				data-icon="check"
-				name="lucide:check"
-				size={16}
-			/>
+			{/* Both icons share one grid cell, so the swap never moves the label. */}
+			<span class={styles['contact__copy-icons']}>
+				<Icon
+					aria-hidden="true"
+					class={styles['contact__copy-icon']}
+					data-icon="copy"
+					name="lucide:copy"
+					size={16}
+				/>
+				<Icon
+					aria-hidden="true"
+					class={styles['contact__copy-icon']}
+					data-icon="check"
+					name="lucide:check"
+					size={16}
+				/>
+			</span>
 			{/* The script swaps this text for the outcome ("Copiado") in
 			 place, so the row never reflows; the name stays "Copiar email". */}
 			<span
