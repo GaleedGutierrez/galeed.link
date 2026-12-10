@@ -1039,6 +1039,7 @@ columns stacked, each with an `<h3>` (`@mixin label`, `--text-color-tertiary`).
 | Bento media zoom | `transform: scale(1.03)` | slow / out |
 | Primary CTA wipe | `transform` on `::before` | slow / out |
 | Press | `scale: 0.97` (transition only under `no-preference`) | instant / out |
+| Copy → check icon swap (Contacto) | `opacity`, `scale` (0.5 → 1, the leaving icon reverses) | base / out |
 | Theme switch | **no transition** (suppressed 2 frames) | — |
 | Anchor scroll | `scroll-behavior: smooth` only under `prefers-reduced-motion: no-preference` | — |
 | 404 walk-in (§7.15) | `transform` on the walker, its card and legs. Plays once on load, then rests on the static pose | 2.4s in total (4 × 0.6s steps). Walker `linear` (it moves at the legs' constant pace; a decelerating curve would slide it while the legs still step), card and legs standard. Under 5s, so WCAG 2.2.2 needs no pause control |
@@ -1061,6 +1062,7 @@ There is **no global kill switch** (no `transition-duration: 0.01ms` on `*`). Th
 | Arrow nudge, media zoom | animated | dropped entirely |
 | Primary CTA diagonal wipe | animated | dropped. The plain hover fill applies |
 | Press (buttons, theme toggle, social links) | `scale: 0.97` over 100ms | **snaps** to 0.97 (same feedback, no transition) |
+| Copy → check icon swap | crossfade with `scale` over 200ms | **swaps instantly** (same state change, no transition) |
 | Color / background / border changes | 150–200ms | **unchanged**. They aren't motion |
 | Anchor scrolling | smooth | instant |
 | 404 walk-in | plays once (2.4s) | dropped. The static pose is the final frame |
