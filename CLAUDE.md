@@ -377,6 +377,9 @@ live in this repository.
 - `purgeCss` passes the CSS to PurgeCSS as `raw` text. PurgeCSS 9 globs `css`
   paths, and an absolute Windows path (backslashes) matched nothing, so the step
   silently purged nothing.
+- `package.json` `overrides` pins `css-what` to `^8.1.0`: svgo 4.1.0 (through
+  Astro) still asks for `^7`, which has three MEDIUM CVEs that fail Super
+  Linter's Trivy. Remove the override once svgo depends on `^8`.
 - `@galeedgutierrez/shared-assets` is in `vite.resolve.noExternal`: it imports
   its screenshots and `svg?raw` icons, which plain Node can't load at prerender.
   Not `vite.ssr.noExternal`: Astro 7 prerenders in a separate `prerender` Vite

@@ -121,5 +121,8 @@
 		],
 		"absolute": true
 	},
-	"prettier": "@galeedgutierrez/frontend-config/prettier"
+	"prettier": "@galeedgutierrez/frontend-config/prettier",
+	"overrides": {
+		"css-what": "^8.1.0"
+	}
 }
