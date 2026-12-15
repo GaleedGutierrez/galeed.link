@@ -32,7 +32,7 @@ jobs:
       - name: 🗜️ Compress Images
         # Pinned to a commit SHA: a branch ref would run whatever the upstream
         # main holds, with this job's write token.
-        uses: calibreapp/image-actions@9d037c06280028c110ff61c433ad4dc7d33c3c43 # 1.5.0
+        uses: calibreapp/image-actions@761ca74da1e23f79c4892b4311e153f2d93780eb # 1.6.0
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # A pull request touching public/ may also change images elsewhere,
