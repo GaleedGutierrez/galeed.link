@@ -35,8 +35,8 @@ judging a frontend developer is judging this page.
 
 - A link hub, linktree-style: information stays compressed. Longer copy and
   project write-ups live on galeedgutierrez.com, not here.
-- Sections, in order: hero, freelance work, side projects, open-source
-  contributions, education (studies and recent courses), bio, contact. A section
+- Sections, in order: hero, bio, freelance work, side projects, open-source
+  contributions, education (studies and recent courses), contact. A section
   without data is left out of the page and the navigation.
 - A 404 page.
 
