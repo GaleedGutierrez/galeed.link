@@ -11,7 +11,6 @@ import barlow700 from '@fontsource/barlow/files/barlow-latin-700-normal.woff2?ur
 import barlow800 from '@fontsource/barlow/files/barlow-latin-800-normal.woff2?url';
 import { getLastModified } from '@galeedgutierrez/frontend-config/git';
 import { SEO } from 'astro-seo';
-import { Schema } from 'astro-seo-schema';
 
 import type { EducationSchema } from '@/data/educationSchema';
 import { TECHNOLOGY_NAMES } from '@/data/hub';
@@ -24,6 +23,7 @@ import {
 } from '@/data/personalSchema';
 import { THEME_COLORS } from '@/data/themeColors';
 import type { Work } from '@/data/worksSchema';
+import { toJsonLd } from '@/utils/jsonLd';
 
 import styles from './styles.module.css';
 
@@ -222,8 +222,9 @@ const dateModified = getLastModified().toISOString();
 			 works on the page join the same @graph and point back to the
 			 Person by @id. -->
 		{!noindex && (
-			<Schema
-				item={{
+			<script
+				is:inline
+				set:html={toJsonLd({
 					'@context': 'https://schema.org',
 					'@graph': [
 						{
@@ -275,7 +276,8 @@ const dateModified = getLastModified().toISOString();
 						},
 						...works,
 					],
-				}}
+				})}
+				type="application/ld+json"
 			/>
 		)}
 	</head>

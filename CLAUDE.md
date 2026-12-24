@@ -126,12 +126,13 @@ docs are English.
   the build warns and skips writing `.astro/icon.d.ts`.
 - `src/layouts/Layout/`: `<head>`, the inline theme script, fonts, the shell.
   SEO tags come from `astro-seo` (canonical, Open Graph, X card) and the JSON-LD
-  from `astro-seo-schema`: one `@graph` with the `ProfilePage` → `Person` and
-  one node per card (`src/data/worksSchema.ts`), each pointing back to the
-  Person by `@id`. The Person's `affiliation`, `alumniOf` and `hasCredential`
-  come from the Formación section (`src/data/educationSchema.ts`). Build the
-  nodes from the card models so the markup never claims more than the page
-  shows.
+  from `toJsonLd()` (`src/utils/jsonLd.ts`; `astro-seo-schema` wrote quotes as
+  `&quot;`, which a script never decodes): one `@graph` with the `ProfilePage` →
+  `Person` and one node per card (`src/data/worksSchema.ts`), each pointing back
+  to the Person by `@id`. The Person's `affiliation`, `alumniOf` and
+  `hasCredential` come from the Formación section
+  (`src/data/educationSchema.ts`). Build the nodes from the card models so the
+  markup never claims more than the page shows.
 - `src/data/personalSchema.ts`: identity data (`SITE_URL`, name, job title,
   `sameAs` links) shared by the JSON-LD, the meta tags, `PROFILE` and
   `/llms.txt`. Keep the canonical name spelling "Galeed Gutierrez".

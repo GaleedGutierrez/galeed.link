@@ -249,6 +249,7 @@ export const getRepoTiles = async (): Promise<RepoItem[]> => {
 					],
 					status: contribution ? MERGED_STATUS : undefined,
 					featured: index === 0,
+					pullRequestNumber: contribution?.number,
 					repositoryUrl: toSafeUrl(url),
 					language,
 				};
