@@ -379,7 +379,9 @@ live in this repository.
   silently purged nothing.
 - `package.json` `overrides` pins `css-what` to `^8.1.0`: svgo 4.1.0 (through
   Astro) still asks for `^7`, which has three MEDIUM CVEs that fail Super
-  Linter's Trivy. Remove the override once svgo depends on `^8`.
+  Linter's Trivy. Remove the override once svgo depends on `^8`. `domutils` is
+  pinned to `^4.1.0` for the same reason (six CVEs, two HIGH): css-select 6,
+  also through svgo, asks for `^3`. Remove it once svgo depends on css-select 7.
 - `@galeedgutierrez/shared-assets` is in `vite.resolve.noExternal`: it imports
   its screenshots and `svg?raw` icons, which plain Node can't load at prerender.
   Not `vite.ssr.noExternal`: Astro 7 prerenders in a separate `prerender` Vite
