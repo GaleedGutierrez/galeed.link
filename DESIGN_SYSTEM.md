@@ -598,27 +598,27 @@ Applications: `--spacing-gutter: var(--spacing-4)`, `--spacing-stack: var(--spac
  │        │                    Galeed Gutierrez          ← h1 @mixin heading-xl                    │   │
  │        │                    Frontend developer        ← p  @mixin heading-md                    │   │
  │        │          [in LinkedIn]  [X/Twitter]  [GitHub]  [Portfolio] ← 4-col social row           │   │
- │        │   FREELANCE   LAB   OPEN SOURCE ›  │ CONTACTO  ← nav: list scrolls, Contacto pinned    │   │
+ │        │   BIO   FREELANCE   LAB   OPEN ›   │ CONTACTO  ← nav: list scrolls, Contacto pinned    │   │
  │        │ ─────────────────────────────────────────────── hairline                               │   │
- │        │ 01  Trabajo freelance                                        VER TODO →                │   │
- │        │     [captura] título · meta · descripción · chips   ← tile (§7.9), full width          │   │
- │        │ 02  Laboratorio     → featured + rows; 2-col bento from 40em                           │   │
- │        │ 03  Open source     → tiles (§7.9), owner/repo in mono                                 │   │
- │        │ 04  Formación       → studies + featured courses (§7.16)                               │   │
- │        │                       ↕ 32px                                                           │   │
- │        │ 05  Bio                                                                                │   │
+ │        │ 01  Bio                                                                                │   │
  │        │     SOBRE MÍ            │ STACK                                                        │   │
  │        │     ◇ Gym               │ [REACT] [ASTRO] [TYPESCRIPT]                                 │   │
  │        │     ◇ Trekking …        │ [TAILWIND CSS] [NODE.JS]                                     │   │
+ │        │                       ↕ 32px                                                           │   │
+ │        │ 02  Trabajo freelance                                        VER TODO →                │   │
+ │        │     [captura] título · meta · descripción · chips   ← tile (§7.9), full width          │   │
+ │        │ 03  Laboratorio     → featured + rows; 2-col bento from 40em                           │   │
+ │        │ 04  Open source     → tiles (§7.9), owner/repo in mono                                 │   │
+ │        │ 05  Formación       → studies + featured courses (§7.16)                               │   │
  │        │ 06  Contacto        → lead + ONE primary CTA + secondary                               │   │
  │        │ ─────────────────────────────────────────────── footer (mono micro, centered)          │   │
  │        └────────────────────────────────────────────────────────────────────────────────────────┘   │
  └─────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Section order (owner's choice, 2026-11-30): built work first, so a recruiter on a phone sees a project right under the nav (Trabajo freelance starts at about 600px at 390×844, down from about 860px when Bio led). Bio moves next to Contacto: who he is, then how to reach him. Contacto stays last: the nav pins the last section (§7.5).
+Section order (owner's choice, 2026-12-08, confirmed 2026-12-24): Bio first, who he is, then what he built. It replaces the order of 2026-11-30, which led with the built work so that a recruiter on a phone saw a project right under the nav: with Bio first, Trabajo freelance starts at about 885px at 390×844 instead of 600px. Contacto stays last: the nav pins the last section (§7.5).
 
-Section IDs (fixes issue 1): `#freelance`, `#laboratorio`, `#open-source`, `#formacion`, `#bio`, `#contacto`. Nav labels match the section h2 text. Short nav labels: _Freelance · Lab · Open source · Formación · Bio · Contacto_.
+Section IDs (fixes issue 1): `#bio`, `#freelance`, `#laboratorio`, `#open-source`, `#formacion`, `#contacto`. Nav labels match the section h2 text. Short nav labels: _Bio · Freelance · Lab · Open source · Formación · Contacto_.
 
 The side projects section is titled _Laboratorio_ (owner's choice, 2026-11-30): several entries are course projects, and a lab is where things get tried, so practice work doesn't pass for client work.
 
