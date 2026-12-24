@@ -115,6 +115,7 @@ describe('buildWorksSchema', () => {
 						'MDX',
 						{ abbr: 'PR', title: 'Pull request', text: ' #1' },
 					],
+					pullRequestNumber: 1,
 					repositoryUrl: 'https://github.com/withastro/docs',
 					language: 'MDX',
 				},
@@ -124,7 +125,8 @@ describe('buildWorksSchema', () => {
 		expect(work).toStrictEqual({
 			'@type': 'CreativeWork',
 			'@id': 'https://github.com/withastro/docs/pull/1',
-			name: 'Fix a typo',
+			name: 'Pull request #1 en withastro/docs',
+			description: 'Fix a typo',
 			url: 'https://github.com/withastro/docs/pull/1',
 			author: { '@id': PERSON_ID },
 			isPartOf: {
@@ -133,6 +135,26 @@ describe('buildWorksSchema', () => {
 				codeRepository: 'https://github.com/withastro/docs',
 				programmingLanguage: 'MDX',
 			},
+		});
+	});
+
+	it('names a repository without a pull request after itself', () => {
+		const [work] = build({
+			repos: [
+				{
+					title: 'a/b',
+					alt: '',
+					repo: 'a/b',
+					href: 'https://github.com/a/b',
+					description: 'A small tool.',
+					chips: [],
+				},
+			],
+		});
+
+		expect(work).toMatchObject({
+			name: 'a/b',
+			description: 'A small tool.',
 		});
 	});
 

@@ -83,9 +83,11 @@ export const buildWorksSchema = ({
 	const openSource = repos.map((repo): Work => ({
 		'@type': 'CreativeWork',
 		'@id': repo.href,
-		// The PR title; a repo without a PR has its own description.
-		name: repo.description || repo.repo,
+		name: repo.pullRequestNumber
+			? `Pull request #${repo.pullRequestNumber} en ${repo.repo}`
+			: repo.repo,
 		url: repo.href,
+		description: repo.description || undefined,
 		image: absoluteImage(repo, siteUrl),
 		author: person,
 		isPartOf: {

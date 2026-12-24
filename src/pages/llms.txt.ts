@@ -41,7 +41,7 @@ export const GET: APIRoute = async () => {
 			? `${personalSchema.name} estudia ${toMarkdownText(new Intl.ListFormat('es').format(current))}.`
 			: '';
 	const available = PROFILE.isAvailable
-		? `${studying ? 'Está' : `${personalSchema.name} está`} disponible para proyectos freelance.`
+		? `${studying ? 'Está' : `${personalSchema.name} está`} disponible para proyectos freelance y para sumarse a un equipo como desarrollador frontend.`
 		: '';
 	const intro = [studying, available].filter(Boolean).join(' ');
 

@@ -116,6 +116,8 @@ export interface RepoItem extends TileItem {
 	href: string;
 	description: string;
 	chips: ChipLabel[];
+	/** Set when href points at a pull request. */
+	pullRequestNumber?: number;
 	/** The repository itself (href may point at a pull request), for the JSON-LD. */
 	repositoryUrl?: string;
 	language?: string;
